@@ -11,6 +11,7 @@ use App\Models\Pet;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
@@ -19,6 +20,9 @@ class DatabaseSeeder extends Seeder
     {
         // Idempotent: jika data demo sudah ada, jangan gandakan.
         if (User::where('email', 'admin@pawcare.test')->exists()) {
+            if (Schema::hasColumn('users', 'email_verified_at')) {
+                User::where('email', 'like', '%@pawcare.test')->whereNull('email_verified_at')->update(['email_verified_at' => now()]);
+            }
             return;
         }
 
@@ -93,6 +97,10 @@ class DatabaseSeeder extends Seeder
             'role' => User::ROLE_CUSTOMER,
             'status' => true,
         ]);
+
+        if (Schema::hasColumn('users', 'email_verified_at')) {
+            User::where('email', 'like', '%@pawcare.test')->whereNull('email_verified_at')->update(['email_verified_at' => now()]);
+        }
 
         $biz1 = Business::create([
             'owner_id' => $owner1->id,
