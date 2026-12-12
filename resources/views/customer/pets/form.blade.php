@@ -15,7 +15,7 @@
     </div>
     <div class="form f2">
       <x-field name="breed" label="Ras" :value="$pet->breed" placeholder="Contoh: Golden Retriever" />
-      <x-field name="age_years" label="Umur (tahun)" type="number" min="0" max="40" :value="$pet->age !== null ? intdiv($pet->age, 12) : null" hint="Disimpan dalam bulan di database" />
+      <x-field name="age" label="Umur (bulan)" type="number" min="0" max="480" :value="old('age', $pet->age)" placeholder="Contoh: 18" hint="Masukkan umur hewan dalam satuan bulan" />
     </div>
     <div class="form f2">
       <x-field name="birth_date" label="Tanggal lahir (opsional)" type="date" :value="$pet->birth_date?->toDateString()" />
@@ -24,8 +24,8 @@
     @php $g = old('gender', $pet->gender ?? 'Jantan'); @endphp
     <div class="fld"><span>Jenis kelamin</span>
       <div class="radios">
-        <label><input type="radio" name="gender" value="Jantan" @checked($g === 'Jantan')><div>♂ Jantan</div></label>
-        <label><input type="radio" name="gender" value="Betina" @checked($g === 'Betina')><div>♀ Betina</div></label>
+        <label><input type="radio" name="gender" value="Jantan" @checked($g === 'Jantan')><div><x-icon name="mars" size="16" /> Jantan</div></label>
+        <label><input type="radio" name="gender" value="Betina" @checked($g === 'Betina')><div><x-icon name="venus" size="16" /> Betina</div></label>
       </div>
       @error('gender')<em class="err-t" style="font-style:normal">{{ $message }}</em>@enderror
     </div>

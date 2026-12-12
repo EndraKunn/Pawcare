@@ -1,6 +1,6 @@
 <div>
   <div id="catalogRealtimeBanner" class="alert" style="display:none;margin-bottom:16px">
-    🔄 <span id="catalogRealtimeText">Katalog layanan baru saja diperbarui oleh mitra bisnis.</span>
+    <x-icon name="refresh-cw" size="16" /> <span id="catalogRealtimeText">Katalog layanan baru saja diperbarui oleh mitra bisnis.</span>
     <button type="button" class="btn sm line" wire:click="$refresh" style="margin-left:auto">Muat ulang</button>
   </div>
 
@@ -57,9 +57,9 @@
       Menampilkan <b>{{ $businesses->total() }}</b> bisnis mitra
       @if (trim($q) !== '' || $activeCategory !== '' || $activeSpecies !== '')
         <span>untuk filter:</span>
-        @if (trim($q) !== '') <span class="pill gray" style="margin-left:4px">📍 "{{ trim($q) }}"</span> @endif
-        @if ($activeCategory !== '') <span class="pill gray" style="margin-left:4px">✂️ {{ $activeCategory }}</span> @endif
-        @if ($activeSpecies !== '') <span class="pill gray" style="margin-left:4px">🐾 {{ $activeSpecies }}</span> @endif
+        @if (trim($q) !== '') <span class="pill gray" style="margin-left:4px"><x-icon name="map-pin" size="13" /> "{{ trim($q) }}"</span> @endif
+        @if ($activeCategory !== '') <span class="pill gray" style="margin-left:4px"><x-icon name="scissors" size="13" /> {{ $activeCategory }}</span> @endif
+        @if ($activeSpecies !== '') <span class="pill gray" style="margin-left:4px"><x-icon name="paw" size="13" /> {{ $activeSpecies }}</span> @endif
       @endif
     </div>
     <div wire:loading>
@@ -71,7 +71,7 @@
     @if ($businesses->isEmpty())
       <div class="card">
         <x-empty
-          icon="🔎"
+          icon="search"
           title="Tidak ada bisnis yang cocok"
           text="Coba ubah kata kunci lokasi, jenis layanan, atau jenis hewan pada filter pencarian."
         >

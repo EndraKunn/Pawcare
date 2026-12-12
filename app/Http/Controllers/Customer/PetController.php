@@ -126,20 +126,33 @@ public function restore(Request $request, int $pet): RedirectResponse
             'name' => ['required', 'string', 'max:100'],
             'species' => ['required', Rule::in(Pet::SPECIES)],
             'breed' => ['nullable', 'string', 'max:100'],
-            'age_years' => ['nullable', 'integer', 'min:0', 'max:40'],
+            'age' => ['nullable', 'integer', 'min:0', 'max:480'],
+            'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
+            'weight' => ['nullable', 'numeric', 'min:0.1', 'max:250'],
             'gender' => ['required', Rule::in(Pet::GENDERS)],
             'photo' => PhotoStorage::rules(2048),
             'remove_photo' => ['nullable', 'boolean'],
         ], [], [
             'name' => 'nama hewan', 'species' => 'jenis hewan', 'breed' => 'ras',
-            'age_years' => 'umur', 'gender' => 'jenis kelamin', 'photo' => 'foto hewan',
+            'age' => 'umur (bulan)', 'birth_date' => 'tanggal lahir', 'weight' => 'berat badan',
+            'gender' => 'jenis kelamin', 'photo' => 'foto hewan',
         ]);
+
+        // Umur diinput dan disimpan langsung dalam satuan bulan (tanpa konversi).
+        // Jika umur kosong tetapi tanggal lahir diisi, umur diturunkan dari tanggal lahir.
+        $ageMonths = isset($data['age']) && $data['age'] !== ''
+            ? (int) $data['age']
+            : (! empty($data['birth_date'])
+                ? max(0, (int) \Illuminate\Support\Carbon::parse($data['birth_date'])->diffInMonths(now()))
+                : null);
 
         return [
             'name' => $data['name'],
             'species' => $data['species'],
             'breed' => $data['breed'] ?? null,
-            'age' => isset($data['age_years']) ? (int) $data['age_years'] * 12 : null, // disimpan dalam bulan
+            'age' => $ageMonths,
+            'birth_date' => $data['birth_date'] ?? null,
+            'weight' => isset($data['weight']) && $data['weight'] !== '' ? (float) $data['weight'] : null,
             'gender' => $data['gender'],
         ];
     }

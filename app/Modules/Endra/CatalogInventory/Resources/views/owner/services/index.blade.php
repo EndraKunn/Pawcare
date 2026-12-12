@@ -7,7 +7,7 @@
 <div class="grid g21">
   <div>
     @if ($services->isEmpty())
-      <div class="card"><x-empty icon="✂️" title="Belum ada layanan" text="Tambahkan layanan pertama Anda di formulir sebelah." /></div>
+      <div class="card"><x-empty icon="scissors" title="Belum ada layanan" text="Tambahkan layanan pertama Anda di formulir sebelah." /></div>
     @else
       <div class="tw"><table><thead><tr><th>Layanan</th><th>Jenis</th><th class="num">Harga</th><th>Satuan / Durasi / Kuota</th><th>Aktif</th><th></th></tr></thead><tbody>
         @foreach ($services as $s)
@@ -30,7 +30,6 @@
   <div class="card"><h3>Tambah layanan</h3><p class="sub">Layanan baru langsung tersedia untuk booking dan disiarkan ke katalog.</p>
     <form method="POST" action="{{ route('owner.services.store') }}" class="form">
       @csrf
-      <x-field name="name" label="Nama layanan" placeholder="Contoh: Grooming Kucing" required />
       <div class="form f2">
         <x-field name="category" label="Jenis" type="select" :options="array_combine(\App\Models\Service::CATEGORIES, \App\Models\Service::CATEGORIES)" required />
         <x-field name="unit" label="Satuan" type="select" :options="['hari' => 'per hari', 'sesi' => 'per sesi']" required />

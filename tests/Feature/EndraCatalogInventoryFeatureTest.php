@@ -21,7 +21,6 @@ class EndraCatalogInventoryFeatureTest extends TestCase
         $this->actingAs($owner);
 
         $this->post(route('owner.services.store'), [
-            'name' => 'Grooming Spa Lengkap',
             'category' => 'Grooming',
             'unit' => 'sesi',
             'duration_minutes' => 90,
@@ -31,6 +30,7 @@ class EndraCatalogInventoryFeatureTest extends TestCase
         ])->assertRedirect(route('owner.services.index'));
 
         $service = Service::where('business_id', $business->id)->firstOrFail();
+        $this->assertSame('Grooming', $service->name); // nama mengikuti jenis layanan
         $this->assertSame(90, $service->duration_minutes);
         $this->assertSame(3, $service->capacity);
         $this->assertSame(125000, $service->price_rupiah);

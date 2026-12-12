@@ -14,7 +14,7 @@
     @if ($pets->isEmpty())
         <div class="card">
             <x-empty
-                icon="🐾"
+                icon="paw"
                 title="Belum ada data hewan"
                 text="Tambahkan hewan kesayangan Anda untuk mulai booking."
             />
@@ -38,7 +38,7 @@
 
                     @if ($isArchived)
                         <p class="sm" style="color:#e5b63f">
-                            📦 Hewan diarsipkan
+                            <x-icon name="package" size="16" /> Hewan diarsipkan
                         </p>
                     @endif
 
@@ -62,7 +62,7 @@
                             class="btn sm"
                             href="{{ route('customer.pets.health.show', $p->id) }}"
                         >
-                            🩺 Kesehatan &amp; Riwayat
+                            <x-icon name="stethoscope" size="16" /> Kesehatan &amp; Riwayat
                         </a>
 
                         @if ($isArchived)

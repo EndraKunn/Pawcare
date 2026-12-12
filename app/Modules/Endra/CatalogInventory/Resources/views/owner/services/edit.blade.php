@@ -8,7 +8,6 @@
   <p class="note" style="margin-top:0">Perubahan harga tidak mengubah transaksi lama (harga disimpan sebagai snapshot pada booking).</p>
   <form method="POST" action="{{ route('owner.services.update', $service->id) }}" class="form">
     @csrf @method('PUT')
-    <x-field name="name" label="Nama layanan" :value="$service->name" required />
     <div class="form f2">
       <x-field name="category" label="Jenis" type="select" :options="array_combine(\App\Models\Service::CATEGORIES, \App\Models\Service::CATEGORIES)" :value="$service->category" required />
       <x-field name="unit" label="Satuan" type="select" :options="['hari' => 'per hari', 'sesi' => 'per sesi']" :value="$service->unit" required />

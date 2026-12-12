@@ -1,15 +1,15 @@
 @extends('layouts.dashboard')
 @section('title', 'Kesehatan & Riwayat '.$pet->name)
-@section('heading', $pet->emoji.' '.$pet->name.' — Kesehatan & Perawatan')
+@section('heading', $pet->name.' — Kesehatan & Perawatan')
 @section('subtitle', $pet->species.' · '.($pet->breed ?? 'Campuran').' · '.$pet->age_label.($pet->weight !== null ? ' · '.$pet->weight_label : '').' · '.$pet->gender)
 @section('actions')
-  <a class="btn line" href="{{ route('customer.pets.edit', $pet->id) }}">✏️ Ubah profil hewan</a>
-  <a class="btn line" href="{{ route('customer.pets.index') }}">← Data hewan</a>
+  <a class="btn line" href="{{ route('customer.pets.edit', $pet->id) }}"><x-icon name="pencil" size="16" /> Ubah profil hewan</a>
+  <a class="btn line" href="{{ route('customer.pets.index') }}"><x-icon name="arrow-left" size="16" /> Data hewan</a>
 @endsection
 
 @section('content')
 <div class="alert" style="margin-bottom:16px">
-  🩺 <span>Catatan ini merupakan rekam informasi kesehatan yang dimasukkan pengguna untuk membantu perawatan hewan dan <b>bukan pengganti diagnosis atau pemeriksaan dokter hewan</b>.</span>
+  <x-icon name="stethoscope" size="18" /> <span>Catatan ini merupakan rekam informasi kesehatan yang dimasukkan pengguna untuk membantu perawatan hewan dan <b>bukan pengganti diagnosis atau pemeriksaan dokter hewan</b>.</span>
 </div>
 
 {{-- PENGATURAN PRIVASI & PENGINGAT VAKSINASI --}}
@@ -17,7 +17,7 @@
   <div class="card">
     <div class="row sp wrapf">
       <div>
-        <h3>🔒 Privasi catatan kesehatan</h3>
+        <h3><x-icon name="lock" size="18" /> Privasi catatan kesehatan</h3>
         <p class="sub" style="margin:2px 0 0">
           {{ $pet->share_health_with_business
               ? 'Mitra bisnis yang menangani booking '.$pet->name.' diizinkan melihat ringkasan alergi & vaksinasi.'
@@ -34,7 +34,7 @@
   </div>
 
   <div class="card gold">
-    <h3>💉 Pengingat vaksinasi berikutnya</h3>
+    <h3><x-icon name="syringe" size="18" /> Pengingat vaksinasi berikutnya</h3>
     @if ($upcomingVaccinations->isEmpty())
       <p class="sub" style="margin:4px 0 0">Belum ada jadwal vaksinasi mendatang yang tercatat.</p>
     @else
@@ -52,11 +52,11 @@
   <div>
     {{-- DAFTAR REKAM KESEHATAN --}}
     <div class="card">
-      <h3>📋 Rekam kesehatan {{ $pet->name }}</h3>
+      <h3><x-icon name="clipboard-list" size="18" /> Rekam kesehatan {{ $pet->name }}</h3>
       <p class="sub">Vaksinasi, alergi, kondisi khusus, riwayat obat, dan catatan tambahan.</p>
 
       @if ($pet->healthRecords->isEmpty())
-        <x-empty icon="🩺" title="Belum ada catatan kesehatan" text="Tambahkan riwayat vaksinasi, alergi, atau kebutuhan khusus hewan Anda melalui formulir di samping." />
+        <x-empty icon="stethoscope" title="Belum ada catatan kesehatan" text="Tambahkan riwayat vaksinasi, alergi, atau kebutuhan khusus hewan Anda melalui formulir di samping." />
       @else
         @foreach ($pet->healthRecords as $rec)
           <div class="item" style="flex-direction:column;align-items:stretch;gap:6px;padding:14px 0">
@@ -88,7 +88,7 @@
                     <input type="hidden" name="business_id" value="{{ $biz->id }}">
                     <input type="hidden" name="granted" value="{{ $sharedWithBiz ? '0' : '1' }}">
                     <button class="btn sm line" type="submit" style="font-size:11.5px;padding:3px 8px">
-                      {{ $sharedWithBiz ? '🔓 Dibagikan ke '.$biz->business_name : '🔒 Privat dari '.$biz->business_name }}
+                      @if ($sharedWithBiz)<x-icon name="lock-open" size="14" /> Dibagikan ke {{ $biz->business_name }}@else<x-icon name="lock" size="14" /> Privat dari {{ $biz->business_name }}@endif
                     </button>
                   </form>
                 @endforeach
@@ -99,7 +99,7 @@
               <div>
                 @if ($rec->attachment_path)
                   <a class="btn sm line" href="{{ route('pets.health.attachment', $rec->id) }}" target="_blank" rel="noopener">
-                    📎 Lihat dokumen ({{ $rec->attachment_name ?: 'Lampiran' }})
+                    <x-icon name="paperclip" size="16" /> Lihat dokumen ({{ $rec->attachment_name ?: 'Lampiran' }})
                   </a>
                 @endif
               </div>
@@ -116,11 +116,11 @@
 
     {{-- RIWAYAT PERAWATAN BERDASARKAN BOOKING SAH --}}
     <div class="card mt2">
-      <h3>🛁 Riwayat layanan &amp; perawatan PawCare</h3>
+      <h3><x-icon name="bath" size="18" /> Riwayat layanan &amp; perawatan PawCare</h3>
       <p class="sub">Terhubung langsung dengan booking yang tercatat untuk {{ $pet->name }}.</p>
 
       @if ($pet->bookings->isEmpty())
-        <x-empty icon="📅" title="Belum ada riwayat perawatan" text="Riwayat booking dan catatan hasil perawatan dari mitra bisnis akan tampil di sini." />
+        <x-empty icon="calendar" title="Belum ada riwayat perawatan" text="Riwayat booking dan catatan hasil perawatan dari mitra bisnis akan tampil di sini." />
       @else
         @foreach ($pet->bookings as $bk)
           <div class="item" style="flex-direction:column;align-items:stretch;gap:6px;padding:14px 0">
