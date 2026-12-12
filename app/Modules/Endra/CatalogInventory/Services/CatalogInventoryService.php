@@ -331,7 +331,7 @@ class CatalogInventoryService
     public function validatedServiceData(Request $request): array
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:100'],
+            'name' => ['nullable', 'string', 'max:100'],
             'category' => ['required', Rule::in(Service::CATEGORIES)],
             'unit' => ['required', Rule::in(Service::UNITS)],
             'duration_minutes' => ['nullable', 'integer', 'min:15', 'max:480'],
@@ -348,8 +348,9 @@ class CatalogInventoryService
             'price' => 'harga',
         ]);
 
+        // Form tidak lagi meminta nama layanan: nama mengikuti jenis (category).
         $payload = [
-            'name' => trim($data['name']),
+            'name' => trim((string) ($data['name'] ?? '')) !== '' ? trim($data['name']) : $data['category'],
             'category' => $data['category'],
             'unit' => $data['unit'],
             'duration_minutes' => (int) ($data['duration_minutes'] ?? 60),

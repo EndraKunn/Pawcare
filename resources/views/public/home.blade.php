@@ -10,7 +10,7 @@
       <a class="btn lg" href="{{ route('catalog') }}">Booking Sekarang</a>
       <a class="btn ghost lg" href="{{ route('register.owner') }}">Daftar sebagai Mitra Bisnis</a>
     </div>
-    <div class="chips"><span class="chip">🏨 Penitipan Hewan</span><span class="chip">✂️ Grooming</span><span class="chip">🩺 Perawatan</span><span class="chip">📊 Laporan Bisnis</span></div>
+    <div class="chips"><span class="chip"><x-icon name="home" size="16" /> Penitipan Hewan</span><span class="chip"><x-icon name="scissors" size="16" /> Grooming</span><span class="chip"><x-icon name="stethoscope" size="16" /> Perawatan</span><span class="chip"><x-icon name="bar-chart-3" size="16" /> Laporan Bisnis</span></div>
   </div>
 <figure class="hero-photo">
     <img
@@ -323,7 +323,7 @@
 
   <div class="sec-t mt2">Mitra Bisnis<small>Setiap bisnis punya layanan, harga, dan data sendiri</small></div>
   @if ($businesses->isEmpty())
-    <x-empty icon="🏢" title="Belum ada mitra bisnis" />
+    <x-empty icon="building" title="Belum ada mitra bisnis" />
   @else
     <div class="grid g3">@foreach ($businesses as $b) @include('partials.biz-card', ['b' => $b]) @endforeach</div>
   @endif

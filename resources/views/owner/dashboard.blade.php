@@ -31,7 +31,7 @@
   <x-stat label="Booking (periode)" :value="$s['booking_total']" :note="$todayCount.' jadwal hari ini ('.$todayWaiting.' menunggu)'" />
   <x-stat label="Pendapatan terverifikasi" :value="rupiah($s['revenue'])" :note="$s['paid_count'].' transaksi Dibayar'" />
   <x-stat label="Pelanggan (baru / berulang)" :value="$s['customers_new'].' / '.$s['customers_repeat']" note="aktif pada periode ini" />
-  <x-stat label="Rating bisnis" :value="$s['rating_count'] > 0 ? number_format((float) $s['rating_avg'], 1, ',', '.').' ★' : 'Belum ada'" :note="$s['rating_count'].' ulasan sah · '.$pendingPayments.' perlu verifikasi bayar'" :warn="$pendingPayments > 0" />
+  <x-stat label="Rating bisnis" :value="$s['rating_count'] > 0 ? number_format((float) $s['rating_avg'], 1, ',', '.').' / 5' : 'Belum ada'" :note="$s['rating_count'].' ulasan sah · '.$pendingPayments.' perlu verifikasi bayar'" :warn="$pendingPayments > 0" />
 </div>
 
 {{-- GRAFIK PENDAPATAN & JUMLAH BOOKING --}}
@@ -65,7 +65,7 @@
         <div class="hbar" style="margin-top:4px"><i style="width:{{ $t['percent'] }}%"></i></div>
       </div>
     @empty
-      <x-empty icon="✂️" title="Belum ada data layanan pada periode ini" />
+      <x-empty icon="scissors" title="Belum ada data layanan pada periode ini" />
     @endforelse
   </div>
 
@@ -75,14 +75,14 @@
     @if ($todoWaiting)<div class="item"><div><div class="b sm">Konfirmasi booking</div><small class="mut">{{ $todoWaiting->customer->name }} · {{ $todoWaiting->items->pluck('service.name')->implode(', ') }}</small></div><a class="btn sm" href="{{ route('owner.bookings.show', $todoWaiting->id) }}">Buka</a></div>@endif
     @if ($todoPayment)<div class="item"><div><div class="b sm">Verifikasi pembayaran</div><small class="mut">{{ $todoPayment->booking->customer->name }} · {{ rupiah($todoPayment->amount) }}</small></div><a class="btn sm" href="{{ route('owner.payments.show', $todoPayment->id) }}">Buka</a></div>@endif
     @if ($todoProgress)<div class="item"><div><div class="b sm">Selesaikan layanan</div><small class="mut">{{ $todoProgress->customer->name }} · {{ $todoProgress->items->pluck('service.name')->implode(', ') }}</small></div><a class="btn sm line" href="{{ route('owner.bookings.show', $todoProgress->id) }}">Buka</a></div>@endif
-    @if (! $todoWaiting && ! $todoPayment && ! $todoProgress)<x-empty icon="🎉" title="Semua beres" text="Tidak ada tindakan yang tertunda." />@endif
+    @if (! $todoWaiting && ! $todoPayment && ! $todoProgress)<x-empty icon="party-popper" title="Semua beres" text="Tidak ada tindakan yang tertunda." />@endif
   </div>
 </div>
 
 {{-- RINGKASAN BOOKING YANG AKAN DATANG --}}
-<div class="sec-t">🗓️ Ringkasan booking yang akan datang</div>
+<div class="sec-t"><x-icon name="calendar-days" size="20" /> Ringkasan booking yang akan datang</div>
 @if ($upcoming->isEmpty())
-  <div class="card"><x-empty icon="🗓️" title="Tidak ada jadwal mendatang" text="Booking aktif mulai hari ini dan seterusnya akan muncul di sini." /></div>
+  <div class="card"><x-empty icon="calendar-days" title="Tidak ada jadwal mendatang" text="Booking aktif mulai hari ini dan seterusnya akan muncul di sini." /></div>
 @else
   <div class="tw"><table><thead><tr><th>Jadwal</th><th>Invoice</th><th>Pelanggan</th><th>Hewan</th><th>Layanan</th><th>Status</th><th></th></tr></thead><tbody>
     @foreach ($upcoming as $ub)
@@ -90,7 +90,7 @@
         <td class="nw">{{ $ub->schedule_label }}</td>
         <td><a class="gold-t" href="{{ route('owner.bookings.show', $ub->id) }}">{{ $ub->invoice_number }}</a></td>
         <td>{{ $ub->customer->name }}</td>
-        <td>{{ $ub->pet->emoji }} {{ $ub->pet->name }}</td>
+        <td>{{ $ub->pet->name }}</td>
         <td>{{ $ub->items->pluck('service.name')->implode(', ') }}</td>
         <td><x-status :status="$ub->status" /></td>
         <td><a class="btn sm line" href="{{ route('owner.bookings.show', $ub->id) }}">Kelola</a></td>
@@ -101,11 +101,11 @@
 
 <div class="sec-t">Booking terbaru</div>
 @if ($recent->isEmpty())
-  <div class="card"><x-empty icon="📅" title="Belum ada booking masuk" /></div>
+  <div class="card"><x-empty icon="calendar" title="Belum ada booking masuk" /></div>
 @else
   <div class="tw"><table><thead><tr><th>Invoice</th><th>Pelanggan</th><th>Hewan</th><th>Layanan</th><th>Status</th><th>Pembayaran</th></tr></thead><tbody>
     @foreach ($recent as $b)
-      <tr><td><a class="gold-t" href="{{ route('owner.bookings.show', $b->id) }}">{{ $b->invoice_number }}</a></td><td>{{ $b->customer->name }}</td><td>{{ $b->pet->emoji }} {{ $b->pet->name }}</td><td>{{ $b->items->pluck('service.name')->implode(', ') }}</td><td><x-status :status="$b->status" /></td><td><x-pay :status="$b->payment->status" /></td></tr>
+      <tr><td><a class="gold-t" href="{{ route('owner.bookings.show', $b->id) }}">{{ $b->invoice_number }}</a></td><td>{{ $b->customer->name }}</td><td>{{ $b->pet->name }}</td><td>{{ $b->items->pluck('service.name')->implode(', ') }}</td><td><x-status :status="$b->status" /></td><td><x-pay :status="$b->payment->status" /></td></tr>
     @endforeach
   </tbody></table></div>
 @endif

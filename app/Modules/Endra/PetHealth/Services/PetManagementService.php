@@ -125,7 +125,7 @@ class PetManagementService
             'name' => ['required', 'string', 'max:100'],
             'species' => ['required', Rule::in(Pet::SPECIES)],
             'breed' => ['nullable', 'string', 'max:100'],
-            'age_years' => ['nullable', 'integer', 'min:0', 'max:40'],
+            'age' => ['nullable', 'integer', 'min:0', 'max:480'],
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
             'weight' => ['nullable', 'numeric', 'min:0.1', 'max:250'],
             'gender' => ['required', Rule::in(Pet::GENDERS)],
@@ -135,16 +135,17 @@ class PetManagementService
             'name' => 'nama hewan',
             'species' => 'jenis hewan',
             'breed' => 'ras',
-            'age_years' => 'umur',
+            'age' => 'umur (bulan)',
             'birth_date' => 'tanggal lahir',
             'weight' => 'berat badan',
             'gender' => 'jenis kelamin',
             'photo' => 'foto hewan',
         ]);
 
+        // Umur diinput dan disimpan langsung dalam satuan bulan (tanpa konversi).
         $ageMonths = null;
-        if (isset($data['age_years']) && $data['age_years'] !== '') {
-            $ageMonths = (int) $data['age_years'] * 12;
+        if (isset($data['age']) && $data['age'] !== '') {
+            $ageMonths = (int) $data['age'];
         } elseif (! empty($data['birth_date'])) {
             $ageMonths = max(0, (int) Carbon::parse($data['birth_date'])->diffInMonths(now()));
         }

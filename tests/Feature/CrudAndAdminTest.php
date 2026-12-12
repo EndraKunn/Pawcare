@@ -20,11 +20,11 @@ class CrudAndAdminTest extends TestCase
         $cust = $this->makeUser();
         $this->actingAs($cust);
 
-        $this->post(route('customer.pets.store'), ['name' => 'Milo', 'species' => 'Anjing', 'breed' => 'Pug', 'age_years' => 2, 'gender' => 'Jantan'])
+        $this->post(route('customer.pets.store'), ['name' => 'Milo', 'species' => 'Anjing', 'breed' => 'Pug', 'age' => 18, 'gender' => 'Jantan'])
             ->assertRedirect(route('customer.pets.index'));
         $pet = Pet::firstOrFail();
         $this->assertSame($cust->id, $pet->customer_id);
-        $this->assertSame(24, $pet->age);
+        $this->assertSame(18, $pet->age); // umur disimpan langsung dalam bulan
 
         $this->put(route('customer.pets.update', $pet->id), ['name' => 'Milo2', 'species' => 'Kucing', 'gender' => 'Betina'])->assertSessionHasNoErrors();
         $this->assertSame('Milo2', $pet->fresh()->name);
@@ -53,14 +53,16 @@ class CrudAndAdminTest extends TestCase
         [, $other] = $this->makeOwnerWithBusiness();
         $this->actingAs($owner);
 
-        $this->post(route('owner.services.store'), ['name' => 'Grooming', 'category' => 'Grooming', 'unit' => 'sesi', 'price' => 90000, 'business_id' => $other->id])
+        $this->post(route('owner.services.store'), ['category' => 'Grooming', 'unit' => 'sesi', 'price' => 90000, 'business_id' => $other->id])
             ->assertRedirect(route('owner.services.index'));
         $svc = Service::firstOrFail();
         $this->assertSame($biz->id, $svc->business_id);
+        $this->assertSame('Grooming', $svc->name); // nama layanan mengikuti jenis
 
-        $this->put(route('owner.services.update', $svc->id), ['name' => 'Grooming Pro', 'category' => 'Grooming', 'unit' => 'sesi', 'price' => 95000, 'status' => 0])
+        $this->put(route('owner.services.update', $svc->id), ['category' => 'Perawatan', 'unit' => 'sesi', 'price' => 95000, 'status' => 0])
             ->assertSessionHasNoErrors();
         $this->assertSame(95000.0, $svc->fresh()->price);
+        $this->assertSame('Perawatan', $svc->fresh()->name);
         $this->assertFalse($svc->fresh()->status);
 
         $this->delete(route('owner.services.destroy', $svc->id));

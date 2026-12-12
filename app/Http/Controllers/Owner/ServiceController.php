@@ -70,10 +70,11 @@ class ServiceController extends OwnerController
     private function validated(Request $request): array
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:100'],
+            'name' => ['nullable', 'string', 'max:100'],
             'category' => ['required', Rule::in(Service::CATEGORIES)],
             'unit' => ['required', Rule::in(Service::UNITS)],
             'duration_minutes' => ['nullable', 'integer', 'min:15', 'max:480'],
+            'capacity' => ['nullable', 'integer', 'min:1', 'max:100'],
             'description' => ['nullable', 'string', 'max:1000'],
             'price' => ['required', 'numeric', 'min:0', 'max:999999999'],
         ], [], [
@@ -81,10 +82,14 @@ class ServiceController extends OwnerController
             'category' => 'jenis layanan',
             'unit' => 'satuan',
             'duration_minutes' => 'durasi layanan',
+            'capacity' => 'kapasitas kuota layanan',
             'description' => 'deskripsi',
             'price' => 'harga',
         ]);
+        // Form tidak lagi meminta nama layanan: nama mengikuti jenis (category).
+        $data['name'] = trim((string) ($data['name'] ?? '')) !== '' ? trim($data['name']) : $data['category'];
         $data['duration_minutes'] = (int) ($data['duration_minutes'] ?? 60);
+        $data['capacity'] = (int) ($data['capacity'] ?? 5);
         $data['status'] = $request->boolean('status', true);
 
         return $data;

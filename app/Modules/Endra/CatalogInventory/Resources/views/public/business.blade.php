@@ -8,11 +8,11 @@
   <div class="info">
     <div>
       <h1>{{ $business->business_name }}</h1>
-      <p class="sm" style="margin:0 0 3px">📍 {{ $business->address ?? '-' }}</p>
+      <p class="sm" style="margin:0 0 3px"><x-icon name="map-pin" size="14" /> {{ $business->address ?? '-' }}</p>
       <p class="sm mut" style="margin:0">
-        👤 Dikelola oleh {{ $business->owner->name }}
+        <x-icon name="user" size="14" /> Dikelola oleh {{ $business->owner->name }}
         @if (($ratingSummary['count'] ?? 0) > 0)
-          · <span class="gold-t b">★ {{ number_format((float) $ratingSummary['avg'], 1, ',', '.') }}</span> ({{ $ratingSummary['count'] }} ulasan)
+          · <span class="gold-t b"><x-icon name="star" size="14" /> {{ number_format((float) $ratingSummary['avg'], 1, ',', '.') }}</span> ({{ $ratingSummary['count'] }} ulasan)
         @else
           · Belum ada ulasan
         @endif
@@ -20,7 +20,7 @@
       @if (! empty($business->accepted_species_list))
         <div class="chips" style="gap:6px;margin-top:8px">
           @foreach ($business->accepted_species_list as $sp)
-            <span class="pill gray" style="font-size:11.5px;padding:3px 10px">🐾 {{ $sp }}</span>
+            <span class="pill gray" style="font-size:11.5px;padding:3px 10px"><x-icon name="paw" size="14" /> {{ $sp }}</span>
           @endforeach
         </div>
       @endif
@@ -30,7 +30,7 @@
         <form method="POST" action="{{ route('customer.chat.start') }}" class="inline">
           @csrf
           <input type="hidden" name="business_id" value="{{ $business->id }}">
-          <button class="btn line" type="submit">💬 Hubungi bisnis</button>
+          <button class="btn line" type="submit"><x-icon name="message-circle" size="16" /> Hubungi bisnis</button>
         </form>
       @endif
       @if (! auth()->check() || auth()->user()->isCustomer())
@@ -65,7 +65,7 @@
 @endphp
 
 <div class="card mt">
-    <h3>🕒 Jam operasional</h3>
+    <h3><x-icon name="clock" size="18" /> Jam operasional</h3>
     <p class="sub">
         Jadwal buka dan tutup {{ $business->business_name }}.
     </p>
@@ -110,7 +110,7 @@
     </div>
 
     @if ($upcomingClosures->isNotEmpty())
-        <h3 style="margin-top:20px">📅 Hari libur khusus</h3>
+        <h3 style="margin-top:20px"><x-icon name="calendar" size="18" /> Hari libur khusus</h3>
 
         @foreach ($upcomingClosures as $closure)
             <div class="item">
@@ -132,7 +132,7 @@
 
 <div class="sec-t">Layanan tersedia<small>Hanya layanan milik {{ $business->business_name }} — bisnis lain punya daftar, kapasitas kuota &amp; harga sendiri</small></div>
 @if ($services->isEmpty())
-  <div class="card"><x-empty icon="✂️" title="Belum ada layanan aktif" /></div>
+  <div class="card"><x-empty icon="scissors" title="Belum ada layanan aktif" /></div>
 @else
   <div class="tw"><table>
     <thead><tr><th>Layanan</th><th>Jenis</th><th>Durasi / Kuota Slot</th><th>Keterangan</th><th class="num">Harga</th><th></th></tr></thead>
@@ -154,7 +154,7 @@
 <div class="card mt">
   <div class="row sp wrapf">
     <div>
-      <h3>📊 Cek ketersediaan slot &amp; inventori layanan</h3>
+      <h3><x-icon name="bar-chart-3" size="18" /> Cek ketersediaan slot &amp; inventori layanan</h3>
       <p class="sub" style="margin:2px 0 0">Periksa sisa kuota slot sebelum membuat booking pada tanggal pilihan Anda.</p>
     </div>
     <form method="GET" action="{{ route('catalog.show', $business->id) }}" class="row wrapf" style="gap:8px">
@@ -185,7 +185,7 @@
 @endif
 
 {{-- RATING DAN ULASAN PELANGGAN --}}
-<div class="sec-t">⭐ Rating &amp; Ulasan Pelanggan<small>Dihitung dari booking yang telah selesai</small></div>
+<div class="sec-t"><x-icon name="star" size="20" /> Rating &amp; Ulasan Pelanggan<small>Dihitung dari booking yang telah selesai</small></div>
 <div class="grid g12">
   <div class="card">
     <h3>Ringkasan penilaian</h3>
@@ -196,7 +196,7 @@
       <div class="row" style="gap:14px;margin:10px 0 16px">
         <div style="font-size:40px;font-weight:800;color:var(--gold);line-height:1">{{ number_format((float) $ratingSummary['avg'], 1, ',', '.') }}</div>
         <div>
-          <div class="gold-t" style="font-size:18px;letter-spacing:2px">{{ str_repeat('★', (int) round($ratingSummary['avg'])).str_repeat('☆', 5 - (int) round($ratingSummary['avg'])) }}</div>
+          <div class="gold-t" style="font-size:18px;letter-spacing:2px">@for ($i = 1; $i <= 5; $i++)<x-icon name="star" size="18" :style="$i <= (int) round($ratingSummary['avg']) ? 'fill:currentColor' : 'opacity:.35'" />@endfor</div>
           <small class="mut">Berdasarkan {{ $ratingSummary['count'] }} ulasan terverifikasi</small>
         </div>
       </div>
@@ -209,7 +209,7 @@
         @endphp
         <div style="margin-bottom:8px">
           <div class="row sp sm">
-            <span>{{ $star }} ★</span>
+            <span>{{ $star }} <x-icon name="star" size="13" /></span>
             <span class="mut">{{ $cnt }} ({{ $pct }}%)</span>
           </div>
           <div class="hbar" style="margin-top:4px"><i style="width:{{ $pct }}%"></i></div>
@@ -221,7 +221,7 @@
   <div class="card">
     <h3>Daftar ulasan pelanggan</h3>
     @if ($reviews instanceof \Illuminate\Support\Collection ? $reviews->isEmpty() : $reviews->count() === 0)
-      <x-empty icon="⭐" title="Belum ada ulasan" text="Jadilah pelanggan pertama yang memberikan ulasan setelah layanan selesai." />
+      <x-empty icon="star" title="Belum ada ulasan" text="Jadilah pelanggan pertama yang memberikan ulasan setelah layanan selesai." />
     @else
       @foreach ($reviews as $rev)
         <div class="item" style="flex-direction:column;align-items:stretch;gap:6px;padding:14px 0">
