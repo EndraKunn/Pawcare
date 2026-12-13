@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="grid g12">
-  <div class="card" style="align-self:start"><h3>👤 {{ $user->name }}</h3>
+  <div class="card" style="align-self:start"><h3><x-icon name="user" size="18" class="gold-t" /> {{ $user->name }}</h3>
     <dl class="kv mt"><dt>Email</dt><dd>{{ $user->email }}</dd><dt>Telepon</dt><dd>{{ $user->phone ?? '-' }}</dd><dt>Hewan</dt><dd>{{ $pets->map(fn ($p) => $p->emoji.' '.$p->name)->implode(', ') ?: '-' }}</dd></dl>
     <p class="note">Hewan dan riwayat di sini hanya yang berkaitan dengan bisnis Anda.</p>
   </div>

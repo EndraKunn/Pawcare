@@ -47,11 +47,11 @@
       <div class="chips mt" style="gap:8px">
         @foreach ($slotInfo['slots'] as $slot)
           @if ($slot['is_break'])
-            <span class="pill gray">☕ {{ $slot['time'] }} · Istirahat</span>
+            <span class="pill gray"><x-icon name="coffee" size="13" /> {{ $slot['time'] }} · Istirahat</span>
           @elseif ($slot['available'])
-            <span class="pill done">✔ {{ $slot['time'] }} · Sisa {{ $slot['remaining'] }}</span>
+            <span class="pill done"><x-icon name="check" size="13" /> {{ $slot['time'] }} · Sisa {{ $slot['remaining'] }}</span>
           @else
-            <span class="pill bad">✖ {{ $slot['time'] }} · Penuh</span>
+            <span class="pill bad"><x-icon name="x" size="13" /> {{ $slot['time'] }} · Penuh</span>
           @endif
         @endforeach
       </div>

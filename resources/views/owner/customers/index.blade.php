@@ -4,10 +4,10 @@
 @section('subtitle', 'Pelanggan yang pernah memesan di bisnis Anda.')
 
 @section('content')
-<div class="alert" style="margin-bottom:14px">🔒 <span>Data yang ditampilkan dibatasi pada pelanggan yang menggunakan layanan <b>bisnis Anda</b>.</span></div>
-<form method="GET" class="row" style="margin-bottom:14px"><label class="fld" style="width:320px"><input name="q" value="{{ $search }}" placeholder="🔎 Cari nama atau telepon"></label><button class="btn sm line" type="submit">Cari</button></form>
+<div class="alert" style="margin-bottom:14px"><x-icon name="lock" size="18" /> <span>Data yang ditampilkan dibatasi pada pelanggan yang menggunakan layanan <b>bisnis Anda</b>.</span></div>
+<form method="GET" class="row" style="margin-bottom:14px"><label class="fld" style="width:320px"><input name="q" value="{{ $search }}" placeholder="Cari nama atau telepon"></label><button class="btn sm line" type="submit">Cari</button></form>
 @if ($customers->isEmpty())
-  <div class="card"><x-empty icon="👥" title="Belum ada pelanggan" /></div>
+  <div class="card"><x-empty icon="users" title="Belum ada pelanggan" /></div>
 @else
   <div class="tw"><table><thead><tr><th>Pelanggan</th><th>Telepon</th><th class="num">Booking</th><th class="num">Total belanja</th><th>Terakhir</th><th></th></tr></thead><tbody>
     @foreach ($customers as $c)

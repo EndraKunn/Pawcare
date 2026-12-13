@@ -3,9 +3,9 @@
 
 @section('bare')
 <div class="login">
-  <div class="l"><div style="font-size:64px">🏢</div><h1 style="margin-top:14px">Bergabung sebagai mitra</h1>
+  <div class="l"><div style="display:inline-flex;padding:18px;border-radius:20px;background:rgba(224,182,74,.12);color:var(--gold)"><x-icon name="building" size="48" /></div><h1 style="margin-top:14px">Bergabung sebagai mitra</h1>
     <p class="mut" style="max-width:340px">Bisnis Anda mendapat dashboard sendiri. Data bisnis Anda terpisah dari mitra lain.</p>
-    <div class="mt"><div class="check">✅ Booking &amp; pembayaran terpusat</div><div class="check">✅ Verifikasi bukti transfer</div><div class="check">✅ Laporan aktivitas bisnis</div></div></div>
+    <div class="mt"><div class="check"><x-icon name="check-circle" size="15" class="gold-t" /> Booking &amp; pembayaran terpusat</div><div class="check"><x-icon name="check-circle" size="15" class="gold-t" /> Verifikasi bukti transfer</div><div class="check"><x-icon name="check-circle" size="15" class="gold-t" /> Laporan aktivitas bisnis</div></div></div>
   <div class="r">
     <form class="form" method="POST" action="{{ route('register.owner.store') }}">
       @csrf

@@ -3,8 +3,8 @@
 @section('heading', 'Kalender booking & ketersediaan slot')
 @section('subtitle', $business->business_name.' · '.$rangeStart->translatedFormat('d M Y').' s/d '.$rangeEnd->translatedFormat('d M Y'))
 @section('actions')
-  <a class="btn line" href="{{ route('owner.business.edit') }}">⚙️ Pengaturan jam &amp; kapasitas slot</a>
-  <a class="btn line" href="{{ route('owner.jeni.preorder.edit') }}">🕒 Pengaturan pre-order</a>
+  <a class="btn line" href="{{ route('owner.business.edit') }}"><x-icon name="settings" size="15" /> Pengaturan jam &amp; kapasitas slot</a>
+  <a class="btn line" href="{{ route('owner.jeni.preorder.edit') }}"><x-icon name="clock" size="15" /> Pengaturan pre-order</a>
 @endsection
 
 @section('content')
@@ -55,7 +55,7 @@
 <div class="card" style="margin-bottom:20px">
   <div class="row sp wrapf">
     <div>
-      <h3>🕒 Ketersediaan slot tanggal {{ $anchorDate->translatedFormat('l, d M Y') }}</h3>
+      <h3><x-icon name="clock" size="17" class="gold-t" /> Ketersediaan slot tanggal {{ $anchorDate->translatedFormat('l, d M Y') }}</h3>
       <p class="sub" style="margin:2px 0 0">
         @if (! $dailySlotInfo['is_open'])
           <span style="color:var(--bad)">{{ $dailySlotInfo['reason'] }}</span>
@@ -74,11 +74,11 @@
     <div class="chips mt" style="gap:8px">
       @foreach ($dailySlotInfo['slots'] as $slot)
         @if ($slot['is_break'])
-          <span class="pill gray" title="Waktu istirahat">☕ {{ $slot['time'] }}–{{ $slot['end_time'] }} · Istirahat</span>
+          <span class="pill gray" title="Waktu istirahat"><x-icon name="coffee" size="13" /> {{ $slot['time'] }}–{{ $slot['end_time'] }} · Istirahat</span>
         @elseif ($slot['available'])
-          <span class="pill done">✔ {{ $slot['time'] }}–{{ $slot['end_time'] }} · Terpakai {{ $slot['used'] }}/{{ $slot['capacity'] }}</span>
+          <span class="pill done"><x-icon name="check" size="13" /> {{ $slot['time'] }}–{{ $slot['end_time'] }} · Terpakai {{ $slot['used'] }}/{{ $slot['capacity'] }}</span>
         @else
-          <span class="pill bad">✖ {{ $slot['time'] }}–{{ $slot['end_time'] }} · Penuh ({{ $slot['used'] }}/{{ $slot['capacity'] }})</span>
+          <span class="pill bad"><x-icon name="x" size="13" /> {{ $slot['time'] }}–{{ $slot['end_time'] }} · Penuh ({{ $slot['used'] }}/{{ $slot['capacity'] }})</span>
         @endif
       @endforeach
     </div>
@@ -88,7 +88,7 @@
 {{-- TAMPILAN KALENDER & DAFTAR RESPONSIF --}}
 @if ($bookings->isEmpty())
   <div class="card">
-    <x-empty icon="🗓️" title="Tidak ada jadwal booking pada periode ini" text="Booking yang sesuai filter akan tampil pada kalender di bawah ini." />
+    <x-empty icon="calendar-days" title="Tidak ada jadwal booking pada periode ini" text="Booking yang sesuai filter akan tampil pada kalender di bawah ini." />
   </div>
 @else
   <div class="grid {{ $viewMode === 'day' ? '' : 'g3' }}">
@@ -108,7 +108,7 @@
                 @if ($b->is_preorder)<span class="pill wait">Pre-order</span>@endif
               </div>
               <div class="sm">
-                <b>{{ $b->pet->emoji ?? '🐾' }} {{ $b->pet->name ?? '-' }}</b> ({{ $b->pet->species ?? '-' }}) · Pelanggan: {{ $b->customer->name ?? '-' }}
+                <b><x-icon name="paw" size="14" class="gold-t" /> {{ $b->pet->name ?? '-' }}</b> ({{ $b->pet->species ?? '-' }}) · Pelanggan: {{ $b->customer->name ?? '-' }}
               </div>
               <small class="mut">{{ $b->items->map(fn ($i) => ($i->service->name ?? 'Layanan').' ×'.$i->quantity)->implode(', ') }}</small>
               <div class="row sp" style="margin-top:4px">

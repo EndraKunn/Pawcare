@@ -31,7 +31,7 @@
     @forelse ($s['top_services'] as $t)
       <div style="margin-bottom:12px"><div class="row sp sm"><span>{{ $t['name'] }}</span><b>{{ $t['total'] }} · {{ $t['percent'] }}%</b></div><div class="hbar"><i style="width:{{ $t['percent'] }}%"></i></div></div>
     @empty
-      <x-empty icon="✂️" title="Belum ada data" />
+      <x-empty icon="scissors" title="Belum ada data" />
     @endforelse
   </div>
 </div>

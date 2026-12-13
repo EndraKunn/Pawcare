@@ -13,7 +13,7 @@
     @if ($conversation->booking)
         <a class="btn line"
            href="{{ route('customer.bookings.show', $conversation->booking_id) }}">
-            📅 Detail booking
+            <x-icon name="calendar" size="15" /> Detail booking
         </a>
     @endif
 
@@ -79,7 +79,7 @@
                             {{ $msg->created_at?->format('d M Y, H:i') }}
 
                             @if ($isMe)
-                                · {{ $msg->read_at ? '✓✓ Dibaca' : '✓ Terkirim' }}
+                                · {{ $msg->read_at ? 'Dibaca' : 'Terkirim' }}
                             @endif
                         </small>
 
@@ -95,7 +95,7 @@
 
             <div data-empty-messages>
                 <x-empty
-                    icon="💬"
+                    icon="message"
                     title="Percakapan dimulai"
                     text="Tulis pesan pertama Anda kepada bisnis di formulir bawah."
                 />

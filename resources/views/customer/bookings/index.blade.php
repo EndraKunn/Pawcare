@@ -3,7 +3,7 @@
 @section('heading', 'Booking saya')
 @section('subtitle', 'Pantau perkembangan setiap layanan.')
 @section('actions')
-  <a class="btn line" href="{{ route('customer.bookings.cart') }}">🛒 Keranjang booking</a>
+  <a class="btn line" href="{{ route('customer.bookings.cart') }}"><x-icon name="cart" size="16" /> Keranjang booking</a>
   <a class="btn" href="{{ route('catalog') }}">+ Booking baru</a>
 @endsection
 
@@ -14,7 +14,7 @@
   @endforeach
 </div>
 @if ($bookings->isEmpty())
-  <div class="card"><x-empty icon="📅" title="Belum ada booking" /></div>
+  <div class="card"><x-empty icon="calendar" title="Belum ada booking" /></div>
 @else
   <div class="tw"><table>
     <thead><tr><th>Invoice</th><th>Bisnis</th><th>Hewan</th><th>Jadwal</th><th class="num">Total</th><th>Status</th><th>Pembayaran</th><th></th></tr></thead>

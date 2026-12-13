@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Customer;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\PaymentAttempt;
 use App\Services\PaymentGatewayService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,9 +18,14 @@ class PaymentController extends Controller
     {
         $model = $this->findBooking($request, $booking);
 
+        $latestAttempt = $model->payment
+            ? PaymentAttempt::where('payment_id', $model->payment->id)->latest('id')->first()
+            : null;
+
         return view('customer.bookings.pay', [
             'booking' => $model,
             'gatewayChannels' => PaymentGatewayService::CHANNELS,
+            'latestAttempt' => $latestAttempt,
         ]);
     }
 

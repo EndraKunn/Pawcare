@@ -6,12 +6,12 @@
 @section('content')
 <div class="sm mut" style="margin-bottom:10px">{{ $businesses->total() }} bisnis ditemukan · {{ $active }} aktif · {{ $suspended }} disuspend</div>
 <form method="GET" class="row wrapf" style="margin-bottom:14px;align-items:flex-end">
-  <label class="fld" style="width:300px"><input name="q" value="{{ $q }}" placeholder="🔎 Cari bisnis, pemilik, email"></label>
+  <label class="fld" style="width:300px"><input name="q" value="{{ $q }}" placeholder="Cari bisnis, pemilik, email"></label>
   <label class="fld"><select name="status"><option value="">Semua status</option><option value="aktif" @selected($status === 'aktif')>Aktif</option><option value="suspend" @selected($status === 'suspend')>Suspend</option></select></label>
   <button class="btn sm line" type="submit" style="height:44px">Filter</button>
 </form>
 @if ($businesses->isEmpty())
-  <div class="card"><x-empty icon="🏢" title="Tidak ada bisnis" /></div>
+  <div class="card"><x-empty icon="building" title="Tidak ada bisnis" /></div>
 @else
 <div class="tw"><table><thead><tr><th>Bisnis</th><th>Pemilik</th><th>Telepon</th><th>Alamat</th><th class="num">Layanan</th><th class="num">Booking</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
   @foreach ($businesses as $b)

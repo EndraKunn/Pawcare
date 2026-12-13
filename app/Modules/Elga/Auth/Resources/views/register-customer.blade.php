@@ -3,7 +3,7 @@
 
 @section('bare')
 <div class="login">
-  <div class="l"><div style="font-size:64px">🐈</div><h1 style="margin-top:14px">Buat akun pelanggan</h1>
+  <div class="l"><div style="display:inline-flex;padding:18px;border-radius:20px;background:rgba(224,182,74,.12);color:var(--gold)"><x-icon name="paw" size="48" /></div><h1 style="margin-top:14px">Buat akun pelanggan</h1>
     <p class="mut" style="max-width:340px">Daftar gratis, tambahkan hewan kesayangan, lalu booking layanan dari berbagai mitra.</p></div>
   <div class="r">
     <form class="form" method="POST" action="{{ route('register.customer.store') }}">

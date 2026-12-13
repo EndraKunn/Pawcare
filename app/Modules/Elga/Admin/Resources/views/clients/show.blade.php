@@ -13,7 +13,7 @@
   <form method="POST" action="{{ route('admin.clients.toggle', $business->id) }}" data-confirm="Ubah status bisnis ini?">@csrf @method('PATCH')<button class="btn sm {{ $business->status ? 'danger' : 'ok' }}" type="submit">{{ $business->status ? 'Suspend bisnis' : 'Aktifkan bisnis' }}</button></form>
 </div>
 <div class="sec-t">Layanan bisnis</div>
-@if ($services->isEmpty())<div class="card"><x-empty icon="✂️" title="Belum ada layanan" /></div>@else
+@if ($services->isEmpty())<div class="card"><x-empty icon="scissors" title="Belum ada layanan" /></div>@else
 <div class="tw"><table><thead><tr><th>Layanan</th><th>Jenis</th><th class="num">Harga</th><th>Status</th></tr></thead><tbody>
   @foreach ($services as $s)<tr><td><b>{{ $s->name }}</b></td><td>{{ $s->category }}</td><td class="num nw">{{ rupiah($s->price) }} / {{ $s->unit }}</td><td><x-status :status="$s->status ? 'Aktif' : 'Nonaktif'" /></td></tr>@endforeach
 </tbody></table></div>@endif

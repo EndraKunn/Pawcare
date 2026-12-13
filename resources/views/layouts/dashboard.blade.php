@@ -29,43 +29,43 @@
 
     $nav = match (true) {
         $u->isAdmin() => [
-            ['📊', 'Dashboard', 'admin.dashboard', 'admin.dashboard'],
-            ['👤', 'Pengguna', 'admin.users.index', 'admin.users.*'],
-            ['🏢', 'Manajemen Klien', 'admin.clients.index', 'admin.clients.*'],
-            ['✂️', 'Layanan', 'admin.services', 'admin.services'],
-            ['📅', 'Booking', 'admin.bookings', 'admin.bookings'],
-            ['💳', 'Pembayaran', 'admin.payments', 'admin.payments'],
-            ['📈', 'Laporan Sistem', 'admin.reports', 'admin.reports'],
-            ['⚙️', 'Profil', 'profile.edit', 'profile.*'],
+            ['dashboard', 'Dashboard', 'admin.dashboard', 'admin.dashboard'],
+            ['user', 'Pengguna', 'admin.users.index', 'admin.users.*'],
+            ['building', 'Manajemen Klien', 'admin.clients.index', 'admin.clients.*'],
+            ['scissors', 'Layanan', 'admin.services', 'admin.services'],
+            ['calendar', 'Booking', 'admin.bookings', 'admin.bookings'],
+            ['credit-card', 'Pembayaran', 'admin.payments', 'admin.payments'],
+            ['trending-up', 'Laporan Sistem', 'admin.reports', 'admin.reports'],
+            ['settings', 'Profil', 'profile.edit', 'profile.*'],
         ],
 
         $u->isOwner() => [
-            ['📊', 'Dashboard', 'owner.dashboard', 'owner.dashboard'],
-            ['CB', 'Care Board', 'owner.care-board', 'owner.care-board'],
-            ['🏢', 'Profil Bisnis', 'owner.business.edit', 'owner.business.*'],
-            ['🗓️', 'Kalender & Slot', 'owner.calendar.index', 'owner.calendar.*'],
-            ['🕒', 'Pengaturan Pre-order', 'owner.jeni.preorder.edit', 'owner.jeni.preorder.*'],
-            ['✂️', 'Layanan', 'owner.services.index', 'owner.services.*'],
-            ['👥', 'Pelanggan', 'owner.customers.index', 'owner.customers.*'],
-            ['📅', 'Booking Masuk', 'owner.bookings.index', 'owner.bookings.*'],
-            ['💳', 'Pembayaran', 'owner.payments.index', 'owner.payments.*'],
-            ['⭐', 'Ulasan', 'owner.reviews.index', 'owner.reviews.*'],
-            ['💬', 'Pesan', 'owner.chat.index', 'owner.chat.*'],
-            ['🧾', 'Transaksi', 'owner.transactions', 'owner.transactions'],
-            ['📈', 'Laporan', 'owner.reports', 'owner.reports'],
-            ['👤', 'Akun', 'profile.edit', 'profile.*'],
+            ['dashboard', 'Dashboard', 'owner.dashboard', 'owner.dashboard'],
+            ['layout-grid', 'Care Board', 'owner.care-board', 'owner.care-board'],
+            ['building', 'Profil Bisnis', 'owner.business.edit', 'owner.business.*'],
+            ['calendar-days', 'Kalender & Slot', 'owner.calendar.index', 'owner.calendar.*'],
+            ['clock', 'Pengaturan Pre-order', 'owner.jeni.preorder.edit', 'owner.jeni.preorder.*'],
+            ['scissors', 'Layanan', 'owner.services.index', 'owner.services.*'],
+            ['users', 'Pelanggan', 'owner.customers.index', 'owner.customers.*'],
+            ['calendar', 'Booking Masuk', 'owner.bookings.index', 'owner.bookings.*'],
+            ['credit-card', 'Pembayaran', 'owner.payments.index', 'owner.payments.*'],
+            ['star', 'Ulasan', 'owner.reviews.index', 'owner.reviews.*'],
+            ['message', 'Pesan', 'owner.chat.index', 'owner.chat.*'],
+            ['receipt', 'Transaksi', 'owner.transactions', 'owner.transactions'],
+            ['trending-up', 'Laporan', 'owner.reports', 'owner.reports'],
+            ['user', 'Akun', 'profile.edit', 'profile.*'],
         ],
 
         default => [
-            ['🏠', 'Dashboard', 'customer.dashboard', 'customer.dashboard'],
-            ['🐾', 'Data Hewan', 'customer.pets.index', 'customer.pets.*'],
-            ['🔎', 'Cari Layanan', 'catalog', 'catalog*'],
-            ['📅', 'Booking Saya', 'customer.bookings.index', 'customer.bookings.*'],
-            ['🗓️', 'Cek Slot & Pre-order', 'customer.jeni.calendar.index', 'customer.jeni.calendar.*'],
-            ['💬', 'Pesan', 'customer.chat.index', 'customer.chat.*'],
-            ['🔔', 'Notifikasi', 'customer.notifications.index', 'customer.notifications.*'],
-            ['🧾', 'Riwayat Transaksi', 'customer.transactions', 'customer.transactions'],
-            ['👤', 'Profil', 'profile.edit', 'profile.*'],
+            ['home', 'Dashboard', 'customer.dashboard', 'customer.dashboard'],
+            ['paw', 'Data Hewan', 'customer.pets.index', 'customer.pets.*'],
+            ['search', 'Cari Layanan', 'catalog', 'catalog*'],
+            ['calendar', 'Booking Saya', 'customer.bookings.index', 'customer.bookings.*'],
+            ['calendar-days', 'Cek Slot & Pre-order', 'customer.jeni.calendar.index', 'customer.jeni.calendar.*'],
+            ['message', 'Pesan', 'customer.chat.index', 'customer.chat.*'],
+            ['bell', 'Notifikasi', 'customer.notifications.index', 'customer.notifications.*'],
+            ['receipt', 'Riwayat Transaksi', 'customer.transactions', 'customer.transactions'],
+            ['user', 'Profil', 'profile.edit', 'profile.*'],
         ],
     };
 
@@ -83,7 +83,7 @@
 <div class="frame">
     <div class="app">
         <aside class="side">
-            <div class="lg">🐾 Paw<b>Care</b></div>
+            <div class="lg"><x-icon name="paw" size="20" class="gold-t" /> Paw<b>Care</b></div>
 
             <div class="role">{{ $roleText }}</div>
 
@@ -95,7 +95,7 @@
                         aria-current="page"
                     @endif
                 >
-                    <span aria-hidden="true">{{ $icon }}</span>
+                    <x-icon :name="$icon" size="18" />
 
                     <span>{{ $label }}</span>
 
@@ -159,7 +159,7 @@
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="btn sm danger out">
-                    🚪 Keluar
+                    <x-icon name="log-out" size="16" /> Keluar
                 </button>
             </form>
         </aside>
@@ -168,7 +168,7 @@
             <div class="top">
                 <div>
                     @if ($bizName)
-                        <div class="biz-eyebrow">🏨 {{ $bizName }}</div>
+                        <div class="biz-eyebrow"><x-icon name="building" size="14" /> {{ $bizName }}</div>
                     @endif
 
                     <h2>@yield('heading')</h2>

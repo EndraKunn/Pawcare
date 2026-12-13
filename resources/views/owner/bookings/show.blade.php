@@ -5,7 +5,7 @@
 @section('actions')
   <form method="POST" action="{{ route('owner.chat.from-booking', $booking->id) }}" class="inline">
     @csrf
-    <button class="btn line" type="submit">💬 Chat pelanggan</button>
+    <button class="btn line" type="submit"><x-icon name="message" size="15" /> Chat pelanggan</button>
   </form>
   <a class="btn line" href="{{ route('owner.bookings.index') }}">← Kembali</a>
 @endsection
@@ -29,7 +29,7 @@
           <div class="fld"><span>Ubah status</span>
             <div class="chips" style="gap:8px">
               @foreach ($next as $s)
-                <button class="btn sm {{ $s === 'Dibatalkan' ? 'danger' : '' }}" type="submit" name="status" value="{{ $s }}">{{ $s === 'Dikonfirmasi' ? '✓ ' : '' }}{{ $s }}</button>
+                <button class="btn sm {{ $s === 'Dibatalkan' ? 'danger' : '' }}" type="submit" name="status" value="{{ $s }}">{{ $s }}</button>
               @endforeach
             </div>
           </div>
@@ -51,7 +51,7 @@
       );
     @endphp
     <div class="card mt">
-      <h3>🩺 Informasi kesehatan hewan ({{ $booking->pet->name }})</h3>
+      <h3><x-icon name="stethoscope" size="17" class="gold-t" /> Informasi kesehatan hewan ({{ $booking->pet->name }})</h3>
       @if (! $booking->pet->share_health_with_business && $sharedHealthRecords->isEmpty())
         <p class="sub" style="margin:4px 0 0">Pelanggan membatasi akses ringkasan kesehatan pribadi hewan ini.</p>
       @elseif ($sharedHealthRecords->isEmpty())
@@ -71,7 +71,7 @@
             </div>
             @if ($hr->notes)<small class="mut">{{ $hr->notes }}</small>@endif
             @if ($hr->attachment_path)
-              <div><a class="btn sm line" href="{{ route('pets.health.attachment', $hr->id) }}" target="_blank" rel="noopener">📎 Lihat lampiran</a></div>
+              <div><a class="btn sm line" href="{{ route('pets.health.attachment', $hr->id) }}" target="_blank" rel="noopener"><x-icon name="paperclip" size="14" /> Lihat lampiran</a></div>
             @endif
           </div>
         @endforeach
@@ -80,7 +80,7 @@
 
     {{-- CATATAN HASIL PERAWATAN OLEH OWNER (FITUR 6) --}}
     <div class="card mt">
-      <h3>📝 Catatan hasil perawatan bisnis</h3>
+      <h3><x-icon name="file-text" size="17" class="gold-t" /> Catatan hasil perawatan bisnis</h3>
       <p class="sub">Catat kondisi hewan dan hasil perawatan pada booking ini (terpisah dari catatan kesehatan pribadi pelanggan).</p>
 
       @foreach ($booking->careNotes as $cn)
@@ -125,7 +125,7 @@
     <div class="card"><h3>Histori status</h3><p class="sub">Tercatat otomatis.</p>
       <ul class="tl">
         @foreach ($booking->statusLogs as $log)
-          <li class="{{ $loop->last ? 'now' : 'ok' }}"><span class="dot">{{ $loop->last ? '●' : '✓' }}</span><b>{{ $log->status }}</b><small>{{ $log->changed_at->translatedFormat('d M Y, H.i') }} · {{ $log->changer->name }}@if($log->note) · {{ $log->note }}@endif</small></li>
+          <li class="{{ $loop->last ? 'now' : 'ok' }}"><span class="dot">{{ $loop->last ? '●' : 'OK' }}</span><b>{{ $log->status }}</b><small>{{ $log->changed_at->translatedFormat('d M Y, H.i') }} · {{ $log->changer->name }}@if($log->note) · {{ $log->note }}@endif</small></li>
         @endforeach
       </ul>
     </div>

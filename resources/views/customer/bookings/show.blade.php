@@ -9,7 +9,7 @@
     @csrf
     <input type="hidden" name="business_id" value="{{ $booking->business_id }}">
     <input type="hidden" name="booking_id" value="{{ $booking->id }}">
-    <button class="btn line" type="submit">💬 Chat bisnis</button>
+    <button class="btn line" type="submit"><x-icon name="message" size="16" /> Chat bisnis</button>
   </form>
 
   @if ($booking->status === 'Menunggu')
@@ -34,7 +34,7 @@
       <ul class="tl" data-realtime-status-log>
         @foreach ($booking->statusLogs as $log)
           <li class="{{ $loop->last ? 'now' : 'ok' }}">
-            <span class="dot">{{ $loop->last ? '●' : '✓' }}</span>
+            <span class="dot">{{ $loop->last ? '●' : 'OK' }}</span>
             <b>{{ $log->status }}</b>
             <small>
               {{ $log->changed_at->translatedFormat('d M Y, H.i') }}
@@ -51,7 +51,7 @@
     {{-- CATATAN HASIL PERAWATAN DARI BISNIS --}}
     @if ($booking->careNotes && $booking->careNotes->isNotEmpty())
       <div class="card mt">
-        <h3>🩺 Catatan hasil perawatan bisnis</h3>
+        <h3><x-icon name="stethoscope" size="18" class="gold-t" /> Catatan hasil perawatan bisnis</h3>
         <p class="sub">Dicatat oleh tim {{ $booking->business->business_name }}.</p>
 
         @foreach ($booking->careNotes as $cn)
@@ -201,7 +201,7 @@
             @method('PUT')
 
             <x-field name="rating" label="Rating bintang (1–5)" type="select"
-              :options="[5 => '5 ★ — Sangat Puas', 4 => '4 ★ — Puas', 3 => '3 ★ — Cukup', 2 => '2 ★ — Kurang', 1 => '1 ★ — Tidak Puas']"
+              :options="[5 => '5 Bintang — Sangat Puas', 4 => '4 Bintang — Puas', 3 => '3 Bintang — Cukup', 2 => '2 Bintang — Kurang', 1 => '1 Bintang — Tidak Puas']"
               :value="$rev->rating" required />
 
             <x-field name="comment" label="Ulasan tertulis (maks. 1.000 karakter)"
@@ -229,7 +229,7 @@
           @csrf
 
           <x-field name="rating" label="Pilih rating bintang" type="select"
-            :options="[5 => '5 ★ — Sangat Puas', 4 => '4 ★ — Puas', 3 => '3 ★ — Cukup', 2 => '2 ★ — Kurang', 1 => '1 ★ — Tidak Puas']"
+            :options="[5 => '5 Bintang — Sangat Puas', 4 => '4 Bintang — Puas', 3 => '3 Bintang — Cukup', 2 => '2 Bintang — Kurang', 1 => '1 Bintang — Tidak Puas']"
             value="5" required />
 
           <x-field name="comment" label="Ulasan tertulis (opsional, maks. 1.000 karakter)"
