@@ -10,7 +10,7 @@
   <x-stat label="Rata-rata per transaksi" :value="rupiah($avg)" />
 </div>
 @if ($payments->isEmpty())
-  <div class="card"><x-empty icon="🧾" title="Belum ada transaksi" /></div>
+  <div class="card"><x-empty icon="receipt" title="Belum ada transaksi" /></div>
 @else
   <div class="tw"><table><thead><tr><th>Kode transaksi</th><th>Invoice</th><th>Pelanggan</th><th>Dibayar pada</th><th class="num">Jumlah</th></tr></thead><tbody>
     @foreach ($payments as $p)

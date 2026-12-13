@@ -10,7 +10,7 @@
   <x-stat label="Bisnis dikunjungi" :value="$businessCount" />
 </div>
 @if ($payments->isEmpty())
-  <div class="card"><x-empty icon="🧾" title="Belum ada transaksi terverifikasi" /></div>
+  <div class="card"><x-empty icon="receipt" title="Belum ada transaksi terverifikasi" /></div>
 @else
   <div class="tw"><table><thead><tr><th>Kode transaksi</th><th>Invoice</th><th>Bisnis</th><th>Tanggal bayar</th><th class="num">Jumlah</th></tr></thead><tbody>
     @foreach ($payments as $p)

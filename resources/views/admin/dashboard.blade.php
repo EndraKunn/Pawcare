@@ -4,7 +4,7 @@
 @section('subtitle', 'Pemantauan seluruh aktivitas PawCare · Periode: '.$from->translatedFormat('d M Y').' – '.$to->translatedFormat('d M Y'))
 
 @section('content')
-<div class="alert" style="margin-bottom:16px">📊 <span>Angka dihitung dari database aktual. Pendapatan hanya menghitung pembayaran berstatus Dibayar pada periode terpilih.</span></div>
+<div class="alert" style="margin-bottom:16px"><x-icon name="bar-chart" size="18" /> <span>Angka dihitung dari database aktual. Pendapatan hanya menghitung pembayaran berstatus Dibayar pada periode terpilih.</span></div>
 
 {{-- FILTER PERIODE ANALITIK --}}
 <div class="card" style="margin-bottom:18px;padding:16px">
@@ -80,7 +80,7 @@
         <b class="gold-t">{{ rupiah($b->revenue) }}</b>
       </div>
     @empty
-      <x-empty icon="🏢" title="Belum ada bisnis" />
+      <x-empty icon="building" title="Belum ada bisnis" />
     @endforelse
   </div>
 
@@ -93,7 +93,7 @@
         <div class="hbar" style="margin-top:4px"><i style="width:{{ $t['percent'] }}%"></i></div>
       </div>
     @empty
-      <x-empty icon="✂️" title="Belum ada data layanan" />
+      <x-empty icon="scissors" title="Belum ada data layanan" />
     @endforelse
   </div>
 
@@ -103,7 +103,7 @@
     <div class="row" style="gap:12px;margin:8px 0 14px">
       <div style="font-size:34px;font-weight:800;color:var(--gold)">{{ $s['rating_count'] > 0 ? number_format((float) $s['rating_avg'], 1, ',', '.') : '—' }}</div>
       <div>
-        <div class="gold-t">★ Rata-rata Platform</div>
+        <div class="gold-t"><x-icon name="star" size="14" /> Rata-rata Platform</div>
         <small class="mut">{{ $s['rating_count'] }} ulasan terverifikasi</small>
       </div>
     </div>
@@ -111,7 +111,7 @@
     @foreach ([5, 4, 3, 2, 1] as $st)
       @php $c = (int) ($s['rating_distribution'][$st] ?? 0); $p = round($c / $totR * 100); @endphp
       <div style="margin-bottom:6px">
-        <div class="row sp sm"><span>{{ $st }} ★</span><span class="mut">{{ $c }} ({{ $p }}%)</span></div>
+        <div class="row sp sm"><span>{{ $st }} <x-icon name="star" size="12" class="gold-t" /></span><span class="mut">{{ $c }} ({{ $p }}%)</span></div>
         <div class="hbar" style="margin-top:3px"><i style="width:{{ $p }}%"></i></div>
       </div>
     @endforeach

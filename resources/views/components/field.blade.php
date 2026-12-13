@@ -1,4 +1,4 @@
-@props(['name', 'label', 'type' => 'text', 'value' => null, 'hint' => null, 'options' => [], 'placeholder' => '', 'full' => false, 'required' => false, 'rows' => 3])
+@props(['name', 'label', 'type' => 'text', 'value' => null, 'hint' => null, 'options' => [], 'placeholder' => '', 'full' => false, 'required' => false, 'rows' => 3, 'step' => 15])
 @php
   $errKey = str_replace(['[', ']'], ['.', ''], $name);
   $val = $type === 'password' ? null : old($errKey, $value);
@@ -13,6 +13,16 @@
     </select>
   @elseif ($type === 'textarea')
     <textarea name="{{ $name }}" rows="{{ $rows }}" placeholder="{{ $placeholder }}" @if($required) required @endif {{ $attributes }}>{{ $val }}</textarea>
+  @elseif ($type === 'password')
+    <div class="pw-wrap">
+      <input type="password" name="{{ $name }}" value="" placeholder="{{ $placeholder }}" @if($required) required @endif {{ $attributes }}>
+      <button type="button" class="pw-toggle" aria-label="Tampilkan sandi" data-pw-toggle>
+        <x-icon name="eye" size="18" class="pw-eye-open" />
+        <x-icon name="eye-off" size="18" class="pw-eye-closed" style="display:none" />
+      </button>
+    </div>
+  @elseif ($type === 'time')
+    <x-time24 :name="$name" :value="$val" :step="$step" :required="$required" {{ $attributes }} />
   @else
     <input type="{{ $type }}" name="{{ $name }}" value="{{ $val }}" placeholder="{{ $placeholder }}" @if($required) required @endif {{ $attributes }}>
   @endif

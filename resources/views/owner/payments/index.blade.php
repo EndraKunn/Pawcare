@@ -9,7 +9,7 @@
   <a href="{{ route('owner.payments.index', ['filter' => 'semua']) }}" style="text-decoration:none"><button type="button" class="{{ $filter !== 'perlu' ? 'on' : '' }}">Semua</button></a>
 </div>
 @if ($payments->isEmpty())
-  <div class="card"><x-empty icon="💳" title="Tidak ada pembayaran" /></div>
+  <div class="card"><x-empty icon="credit-card" title="Tidak ada pembayaran" /></div>
 @else
   <div class="tw"><table><thead><tr><th>Invoice</th><th>Pelanggan</th><th class="num">Jumlah</th><th>Status</th><th></th></tr></thead><tbody>
     @foreach ($payments as $p)

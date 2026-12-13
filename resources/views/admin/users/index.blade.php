@@ -10,7 +10,7 @@
     <a href="{{ route('admin.users.index', ['role' => $k]) }}" style="text-decoration:none"><button type="button" class="{{ $role === $k ? 'on' : '' }}">{{ $label }} ({{ $counts[$k] }})</button></a>
   @endforeach
 </div>
-<form method="GET" class="row" style="margin-bottom:14px">@if($role)<input type="hidden" name="role" value="{{ $role }}">@endif<label class="fld" style="width:320px"><input name="q" value="{{ $q }}" placeholder="🔎 Cari nama atau email"></label><button class="btn sm line" type="submit">Cari</button></form>
+<form method="GET" class="row" style="margin-bottom:14px">@if($role)<input type="hidden" name="role" value="{{ $role }}">@endif<label class="fld" style="width:320px"><input name="q" value="{{ $q }}" placeholder="Cari nama atau email"></label><button class="btn sm line" type="submit">Cari</button></form>
 <div class="tw"><table><thead><tr><th>Pengguna</th><th>Telepon</th><th>Role</th><th>Status</th><th>Terdaftar</th><th></th></tr></thead><tbody>
   @foreach ($users as $u)
     <tr><td><div class="row"><span class="av {{ $u->isCustomer() ? 'bl' : '' }}">{{ initials($u->name) }}</span><div><b>{{ $u->name }}</b><br><small class="mut">{{ $u->email }}</small></div></div></td>

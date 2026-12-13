@@ -192,7 +192,7 @@
             var previousDot = previous.querySelector('.dot');
 
             if (previousDot) {
-                previousDot.textContent = '✓';
+                previousDot.textContent = 'Selesai';
             }
         }
 

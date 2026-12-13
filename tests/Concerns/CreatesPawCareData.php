@@ -17,7 +17,7 @@ trait CreatesPawCareData
     {
         $this->seq++;
 
-        return User::create(array_merge([
+        $user = User::create(array_merge([
             'name' => ucfirst($role).' '.$this->seq,
             'email' => $role.$this->seq.'@example.test',
             'phone' => '0812000000'.$this->seq,
@@ -25,6 +25,10 @@ trait CreatesPawCareData
             'role' => $role,
             'status' => true,
         ], $attrs));
+        if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'email_verified_at') && !array_key_exists('email_verified_at', $attrs)) {
+            $user->forceFill(['email_verified_at' => now()])->save();
+        }
+        return $user;
     }
 
     /** @return array{0:User,1:Business} */
@@ -63,6 +67,10 @@ trait CreatesPawCareData
             'price' => $price,
             'status' => true,
         ], $attrs));
+        if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'email_verified_at') && !array_key_exists('email_verified_at', $attrs)) {
+            $user->forceFill(['email_verified_at' => now()])->save();
+        }
+        return $user;
     }
 
     protected function makePet(User $customer, string $name = 'Milo'): Pet

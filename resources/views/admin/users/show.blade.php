@@ -17,7 +17,7 @@
       @foreach ($businesses as $b)<div class="item"><div><a class="gold-t b" href="{{ route('admin.clients.show', $b->id) }}">{{ $b->business_name }}</a><br><small class="mut">{{ $b->services_count }} layanan · {{ $b->bookings_count }} booking</small></div><x-status :status="$b->status ? 'Aktif' : 'Suspend'" /></div>@endforeach
     @elseif ($user->isCustomer())
       <h3>Booking terbaru</h3>
-      @forelse ($recentBookings as $b)<div class="item"><div><b class="sm">{{ $b->invoice_number }}</b><br><small class="mut">{{ $b->business->business_name }} · {{ $b->pet->name }}</small></div><x-status :status="$b->status" /></div>@empty<x-empty icon="📅" title="Belum ada booking" />@endforelse
+      @forelse ($recentBookings as $b)<div class="item"><div><b class="sm">{{ $b->invoice_number }}</b><br><small class="mut">{{ $b->business->business_name }} · {{ $b->pet->name }}</small></div><x-status :status="$b->status" /></div>@empty<x-empty icon="calendar" title="Belum ada booking" />@endforelse
     @else
       <h3>Administrator</h3><p class="sub">Akun admin dibuat melalui seeder, bukan registrasi publik.</p>
     @endif

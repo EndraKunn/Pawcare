@@ -30,7 +30,7 @@
                 <form method="POST" action="{{ route('customer.notifications.read-all') }}">
                     @csrf
                     <button class="btn sm line" type="submit">
-                        ✓ Tandai semua dibaca
+                        <x-icon name="check" size="15" /> Tandai semua dibaca
                     </button>
                 </form>
             @endif
@@ -45,7 +45,7 @@
 
             <div class="item {{ $isUnread ? 'sel' : '' }}" style="align-items:flex-start; gap:14px; padding:18px 12px">
                 <div style="font-size:26px">
-                    {{ str_contains(strtolower($title), 'pembayaran') ? '💳' : '🔔' }}
+                    <x-icon :name="str_contains(strtolower(\$title), 'pembayaran') ? 'credit-card' : 'bell'" size="16" />
                 </div>
 
                 <div style="flex:1; min-width:0">
@@ -79,7 +79,7 @@
             </div>
         @empty
             <x-empty
-                icon="🔔"
+                icon="bell"
                 title="Belum ada notifikasi"
                 text="Pemberitahuan booking dan pembayaran akan muncul di sini."
             />

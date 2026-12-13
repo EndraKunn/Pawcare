@@ -233,26 +233,26 @@
                             </td>
 
                             <td>
-                                <label class="fld" style="min-width:110px">
-                                    <input
-                                        type="time"
+                                <label class="fld" style="min-width:96px">
+                                    <x-time24
                                         name="hours[{{ $day }}][opens_at]"
-                                        value="{{ old("hours.$day.opens_at", $slot?->opens_at ? substr($slot->opens_at, 0, 5) : '08:00') }}"
-                                        @disabled($closed)
+                                        :value='old("hours.$day.opens_at", $slot?->opens_at ? substr($slot->opens_at, 0, 5) : "08:00")'
+                                        :step="30"
+                                        :disabled="$closed"
                                         required
-                                    >
+                                    />
                                 </label>
                             </td>
 
                             <td>
-                                <label class="fld" style="min-width:110px">
-                                    <input
-                                        type="time"
+                                <label class="fld" style="min-width:96px">
+                                    <x-time24
                                         name="hours[{{ $day }}][closes_at]"
-                                        value="{{ old("hours.$day.closes_at", $slot?->closes_at ? substr($slot->closes_at, 0, 5) : '17:00') }}"
-                                        @disabled($closed)
+                                        :value='old("hours.$day.closes_at", $slot?->closes_at ? substr($slot->closes_at, 0, 5) : "17:00")'
+                                        :step="30"
+                                        :disabled="$closed"
                                         required
-                                    >
+                                    />
                                 </label>
                             </td>
 
@@ -281,22 +281,24 @@
                             </td>
 
                             <td>
-                                <label class="fld" style="min-width:110px">
-                                    <input
-                                        type="time"
+                                <label class="fld" style="min-width:96px">
+                                    <x-time24
                                         name="hours[{{ $day }}][break_starts_at]"
-                                        value="{{ old("hours.$day.break_starts_at", $slot?->break_starts_at ? substr($slot->break_starts_at, 0, 5) : '') }}"
-                                    >
+                                        :value='old("hours.$day.break_starts_at", $slot?->break_starts_at ? substr($slot->break_starts_at, 0, 5) : "")'
+                                        :step="30"
+                                        :allow-empty="true"
+                                    />
                                 </label>
                             </td>
 
                             <td>
-                                <label class="fld" style="min-width:110px">
-                                    <input
-                                        type="time"
+                                <label class="fld" style="min-width:96px">
+                                    <x-time24
                                         name="hours[{{ $day }}][break_ends_at]"
-                                        value="{{ old("hours.$day.break_ends_at", $slot?->break_ends_at ? substr($slot->break_ends_at, 0, 5) : '') }}"
-                                    >
+                                        :value='old("hours.$day.break_ends_at", $slot?->break_ends_at ? substr($slot->break_ends_at, 0, 5) : "")'
+                                        :step="30"
+                                        :allow-empty="true"
+                                    />
                                 </label>
                             </td>
                         </tr>
@@ -406,7 +408,7 @@
         </div>
     @empty
         <x-empty
-            icon="📅"
+            icon="calendar"
             title="Belum ada hari libur"
             text="Tanggal libur khusus yang ditambahkan akan muncul di sini."
         />
@@ -418,7 +420,7 @@ document.querySelectorAll('[data-day-closed]').forEach(function (checkbox) {
     function updateTimeFields() {
         const row = checkbox.closest('tr');
 
-        row.querySelectorAll('input[name$="[opens_at]"], input[name$="[closes_at]"]').forEach(function (input) {
+        row.querySelectorAll('[name$="[opens_at]"], [name$="[closes_at]"]').forEach(function (input) {
             input.disabled = checkbox.checked;
             input.required = !checkbox.checked;
         });

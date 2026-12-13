@@ -6,8 +6,8 @@
 @section('content')
 <div class="grid g3">
   <x-stat label="Rating rata-rata" :value="$summary['count'] > 0 ? number_format((float) $summary['avg'], 1, ',', '.').' / 5.0' : '—'" :note="$summary['count'].' ulasan sah'" />
-  <x-stat label="Bintang 5 (★★★★★)" :value="$summary['distribution'][5] ?? 0" note="ulasan sangat puas" />
-  <x-stat label="Perlu perhatian (1–2 ★)" :value="($summary['distribution'][1] ?? 0) + ($summary['distribution'][2] ?? 0)" :warn="true" />
+  <x-stat label="Bintang 5" :value="$summary['distribution'][5] ?? 0" note="ulasan sangat puas" />
+  <x-stat label="Perlu perhatian (1–2 Bintang)" :value="($summary['distribution'][1] ?? 0) + ($summary['distribution'][2] ?? 0)" :warn="true" />
 </div>
 
 <div class="card mt2">
@@ -21,7 +21,7 @@
         <select name="rating" onchange="this.form.submit()">
           <option value="0">Semua bintang</option>
           @foreach ([5, 4, 3, 2, 1] as $star)
-            <option value="{{ $star }}" @selected($ratingFilter === $star)>{{ $star }} ★ ({{ $summary['distribution'][$star] ?? 0 }})</option>
+            <option value="{{ $star }}" @selected($ratingFilter === $star)>{{ $star }} Bintang ({{ $summary['distribution'][$star] ?? 0 }})</option>
           @endforeach
         </select>
       </label>

@@ -15,7 +15,7 @@
       @if ($pay->reject_reason)<dt>Alasan tolak</dt><dd style="color:var(--bad)">{{ $pay->reject_reason }}</dd>@endif</dl>
     <hr>
     @if ($pay->status === 'Menunggu Verifikasi')
-      <form method="POST" action="{{ route('owner.payments.verify', $pay->id) }}" data-confirm="Tandai pembayaran ini sebagai Dibayar?">@csrf @method('PATCH')<button class="btn ok block" type="submit">✔ Verifikasi pembayaran</button></form>
+      <form method="POST" action="{{ route('owner.payments.verify', $pay->id) }}" data-confirm="Tandai pembayaran ini sebagai Dibayar?">@csrf @method('PATCH')<button class="btn ok block" type="submit"><x-icon name="check" size="15" /> Verifikasi pembayaran</button></form>
       <form method="POST" action="{{ route('owner.payments.reject', $pay->id) }}" class="mt">@csrf @method('PATCH')
         <x-field name="reason" label="Alasan penolakan (wajib jika ditolak)" type="textarea" placeholder="Contoh: nominal tidak sesuai" />
         <div class="mt"><button class="btn danger block" type="submit">Tolak bukti pembayaran</button></div>
@@ -32,7 +32,7 @@
         <img class="proof" src="{{ route('payments.proof', $pay->id) }}" alt="Bukti pembayaran {{ $pay->booking->invoice_number }}">
       @endif
     @else
-      <x-empty icon="🧾" title="Belum ada bukti" text="Pelanggan belum mengunggah bukti pembayaran." />
+      <x-empty icon="receipt" title="Belum ada bukti" text="Pelanggan belum mengunggah bukti pembayaran." />
     @endif
   </div>
 </div>

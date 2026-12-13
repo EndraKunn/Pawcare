@@ -7,7 +7,7 @@
 @section('content')
 @if (empty($groups))
   <div class="card">
-    <x-empty icon="🛒" title="Keranjang masih kosong" />
+    <x-empty icon="cart" title="Keranjang masih kosong" />
     <div class="center mt"><a class="btn" href="{{ route('catalog') }}">Cari layanan PawCare</a></div>
   </div>
 @else

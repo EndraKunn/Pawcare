@@ -29,7 +29,7 @@
       <a class="btn sm {{ ($conv->unread_count ?? 0) > 0 ? '' : 'line' }}" href="{{ route('customer.chat.show', $conv->id) }}">Buka chat</a>
     </div>
   @empty
-    <x-empty icon="💬" title="Belum ada percakapan" text="Mulai percakapan dari halaman katalog bisnis atau halaman detail booking Anda.">
+    <x-empty icon="message" title="Belum ada percakapan" text="Mulai percakapan dari halaman katalog bisnis atau halaman detail booking Anda.">
       <div class="mt"><a class="btn sm line" href="{{ route('catalog') }}">Lihat katalog bisnis</a></div>
     </x-empty>
   @endforelse

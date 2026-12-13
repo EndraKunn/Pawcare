@@ -74,3 +74,37 @@
     field.dispatchEvent(new Event('change', { bubbles: true }));
   };
 })();
+
+/* PawCare Password Eye & 24h Time Helper */
+(function () {
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-pw-toggle]');
+    if (!btn) return;
+    var wrap = btn.closest('.pw-wrap');
+    var input = wrap ? wrap.querySelector('input') : null;
+    if (!input) return;
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    var openIc = btn.querySelector('.pw-eye-open');
+    var closedIc = btn.querySelector('.pw-eye-closed');
+    if (openIc) openIc.style.display = show ? 'none' : '';
+    if (closedIc) closedIc.style.display = show ? '' : 'none';
+    btn.setAttribute('aria-label', show ? 'Sembunyikan sandi' : 'Tampilkan sandi');
+  });
+
+  window.setPawcareTime = function (name, val) {
+    var el = document.querySelector('[name="' + name + '"]');
+    if (!el) return;
+    if (el.tagName === 'SELECT') {
+      var found = Array.prototype.some.call(el.options, function (opt) { return opt.value === val; });
+      if (!found && val) {
+        var opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        el.appendChild(opt);
+      }
+    }
+    el.value = val;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+})();

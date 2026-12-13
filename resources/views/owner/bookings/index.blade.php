@@ -11,7 +11,7 @@
   @endforeach
 </div>
 @if ($bookings->isEmpty())
-  <div class="card"><x-empty icon="📅" title="Tidak ada booking" /></div>
+  <div class="card"><x-empty icon="calendar" title="Tidak ada booking" /></div>
 @else
   <div class="tw"><table><thead><tr><th>Invoice</th><th>Pelanggan</th><th>Hewan</th><th>Layanan</th><th>Jadwal</th><th>Status</th><th>Pembayaran</th><th></th></tr></thead><tbody>
     @foreach ($bookings as $b)

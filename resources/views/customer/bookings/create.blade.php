@@ -3,7 +3,7 @@
 @section('title', 'Booking '.$business->business_name)
 @section('heading', 'Booking layanan')
 @section('subtitle', $business->business_name.' · total dihitung otomatis oleh server.')
-@section('actions')<a class="btn line" href="{{ route('customer.bookings.cart') }}">🛒 Lihat keranjang</a>@endsection
+@section('actions')<a class="btn line" href="{{ route('customer.bookings.cart') }}"><x-icon name="cart" size="16" /> Lihat keranjang</a>@endsection
 
 @section('content')
 @php
@@ -13,7 +13,7 @@
   $bookingTimeVal = old('booking_time', '09:00');
 @endphp
 @if ($services->isEmpty())
-  <div class="card"><x-empty icon="✂️" title="Bisnis ini belum memiliki layanan aktif" /></div>
+  <div class="card"><x-empty icon="scissors" title="Bisnis ini belum memiliki layanan aktif" /></div>
 @else
 <form method="POST" action="{{ route('customer.bookings.store') }}">
   @csrf
@@ -65,18 +65,18 @@
               @endif
             </div>
             @if (! $slotInfo['is_open'])
-              <p class="sm" style="margin:0;color:var(--bad)">⚠️ {{ $slotInfo['reason'] }}</p>
+              <p class="sm" style="margin:0;color:var(--bad)"><x-icon name="alert" size="15" /> {{ $slotInfo['reason'] }}</p>
             @else
               <div class="chips" style="gap:6px">
                 @foreach ($slotInfo['slots'] as $slot)
                   @if ($slot['is_break'])
-                    <span class="pill gray" style="font-size:11.5px">☕ {{ $slot['time'] }} (Istirahat)</span>
+                    <span class="pill gray" style="font-size:11.5px"><x-icon name="coffee" size="13" /> {{ $slot['time'] }} (Istirahat)</span>
                   @elseif ($slot['available'])
-                    <button type="button" class="chip" style="padding:5px 12px;font-size:12px" onclick="document.querySelector('input[name=booking_time]').value='{{ $slot['time'] }}'">
-                      ✔ {{ $slot['time'] }} (Sisa {{ $slot['remaining'] }})
+                    <button type="button" class="chip" style="padding:5px 12px;font-size:12px" onclick="window.setPawcareTime('booking_time', '{{ $slot['time'] }}')">
+                      <x-icon name="check" size="13" /> {{ $slot['time'] }} (Sisa {{ $slot['remaining'] }})
                     </button>
                   @else
-                    <span class="pill bad" style="font-size:11.5px">✖ {{ $slot['time'] }} (Penuh)</span>
+                    <span class="pill bad" style="font-size:11.5px"><x-icon name="x" size="13" /> {{ $slot['time'] }} (Penuh)</span>
                   @endif
                 @endforeach
               </div>
