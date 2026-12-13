@@ -23,6 +23,7 @@
         <a class="btn sm line" href="{{ route('admin.clients.show', $b->id) }}">Detail</a>
         <a class="btn sm line" href="{{ route('admin.clients.edit', $b->id) }}">Ubah</a>
         <form method="POST" action="{{ route('admin.clients.toggle', $b->id) }}" data-confirm="{{ $b->status ? 'Suspend' : 'Aktifkan' }} bisnis {{ $b->business_name }}?">@csrf @method('PATCH')<button class="btn sm {{ $b->status ? 'danger' : 'ok' }}" type="submit">{{ $b->status ? 'Suspend' : 'Aktifkan' }}</button></form>
+        <form method="POST" action="{{ route('admin.clients.destroy', $b->id) }}" data-confirm="Yakin ingin menghapus bisnis {{ $b->business_name }}? Data yang masih memiliki transaksi tidak dapat dihapus.">@csrf @method('DELETE')<button class="btn sm danger" type="submit">Hapus</button></form>
       </div></td></tr>
   @endforeach
 </tbody></table></div>
