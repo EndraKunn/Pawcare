@@ -2,8 +2,9 @@
 @php
   $errKey = str_replace(['[', ']'], ['.', ''], $name);
   $val = $type === 'password' ? null : old($errKey, $value);
+  $tag = $type === 'password' ? 'div' : 'label';
 @endphp
-<label class="fld" @if($full) style="grid-column:1/-1" @endif>
+<{{ $tag }} class="fld" @if($full) style="grid-column:1/-1" @endif>
   <span>{{ $label }}@if($required) <b class="gold-t">*</b>@endif</span>
   @if ($type === 'select')
     <select name="{{ $name }}" @if($required) required @endif {{ $attributes }}>
@@ -16,7 +17,7 @@
   @elseif ($type === 'password')
     <div class="pw-wrap">
       <input type="password" name="{{ $name }}" value="" placeholder="{{ $placeholder }}" @if($required) required @endif {{ $attributes }}>
-      <button type="button" class="pw-toggle" aria-label="Tampilkan sandi" data-pw-toggle>
+      <button type="button" class="pw-toggle" aria-label="Tampilkan sandi" aria-pressed="false" data-pw-toggle>
         <x-icon name="eye" size="18" class="pw-eye-open" />
         <x-icon name="eye-off" size="18" class="pw-eye-closed" style="display:none" />
       </button>
@@ -28,4 +29,4 @@
   @endif
   @if ($hint)<em class="h" style="font-style:normal">{{ $hint }}</em>@endif
   @error($errKey)<em class="err-t" style="font-style:normal">{{ $message }}</em>@enderror
-</label>
+</{{ $tag }}>

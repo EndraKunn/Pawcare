@@ -6,7 +6,6 @@
     if (msg && !window.confirm(msg)) e.preventDefault();
   });
 
-
   // Pratinjau foto yang dipilih: <input type="file" data-preview="idGambar">
   document.addEventListener('change', function (e) {
     var input = e.target;
@@ -49,49 +48,30 @@
     box.addEventListener('change', update);
     update();
   }
-  // Tombol mata pada input sandi: <button data-pw-toggle> di dalam .pw-wrap.
+
+  // Tombol mata pada input sandi: satu listener saja agar tidak saling membalik.
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-pw-toggle]') : null;
     if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+
     var wrap = btn.closest('.pw-wrap');
     var input = wrap ? wrap.querySelector('input') : null;
     if (!input) return;
+
     var show = input.type === 'password';
     input.type = show ? 'text' : 'password';
     btn.setAttribute('aria-label', show ? 'Sembunyikan sandi' : 'Tampilkan sandi');
     btn.setAttribute('aria-pressed', show ? 'true' : 'false');
-    var eye = btn.querySelector('[data-eye]');
-    var eyeOff = btn.querySelector('[data-eye-off]');
-    if (eye && eyeOff) { eye.hidden = show; eyeOff.hidden = !show; }
-    input.focus();
+
+    var openIc = btn.querySelector('.pw-eye-open, [data-eye]');
+    var closedIc = btn.querySelector('.pw-eye-closed, [data-eye-off]');
+    if (openIc) openIc.style.display = show ? 'none' : '';
+    if (closedIc) closedIc.style.display = show ? '' : 'none';
   });
 
   // Isi dropdown jam 24 jam dari tombol slot cepat.
-  window.setPawcareTime = function (name, val) {
-    var field = document.querySelector('[name="' + name + '"]');
-    if (!field) return;
-    field.value = val;
-    field.dispatchEvent(new Event('change', { bubbles: true }));
-  };
-})();
-
-/* PawCare Password Eye & 24h Time Helper */
-(function () {
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-pw-toggle]');
-    if (!btn) return;
-    var wrap = btn.closest('.pw-wrap');
-    var input = wrap ? wrap.querySelector('input') : null;
-    if (!input) return;
-    var show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
-    var openIc = btn.querySelector('.pw-eye-open');
-    var closedIc = btn.querySelector('.pw-eye-closed');
-    if (openIc) openIc.style.display = show ? 'none' : '';
-    if (closedIc) closedIc.style.display = show ? '' : 'none';
-    btn.setAttribute('aria-label', show ? 'Sembunyikan sandi' : 'Tampilkan sandi');
-  });
-
   window.setPawcareTime = function (name, val) {
     var el = document.querySelector('[name="' + name + '"]');
     if (!el) return;
