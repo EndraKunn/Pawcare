@@ -52,15 +52,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        $user = $request->user();
-
-        if (! $user->isAdmin() && ! $user->hasVerifiedEmail()) {
-            return redirect()
-                ->route('verification.notice')
-                ->with('success', 'Silakan verifikasi email Anda sebelum mengakses dashboard.');
-        }
-
-        return redirect()->route($user->dashboardRoute());
+        return redirect()->route($request->user()->dashboardRoute());
     }
 
     public function logout(Request $request): RedirectResponse
@@ -88,14 +80,17 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]));
 
+        // Otomatis terverifikasi agar pengguna baru langsung dapat mengakses dashboard.
+        $user->forceFill(['email_verified_at' => now()])->save();
+
         Auth::login($user);
         $request->session()->regenerate();
 
-        $this->sendRegistrationEmails($user);
+        $this->sendWelcomeEmail($user);
 
         return redirect()
-            ->route('verification.notice')
-            ->with('success', 'Akun berhasil dibuat. Silakan verifikasi email Anda.');
+            ->route($user->dashboardRoute())
+            ->with('success', 'Akun berhasil dibuat. Selamat datang di PawCare.');
     }
 
     public function registerOwner(Request $request): RedirectResponse
@@ -113,34 +108,28 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]));
 
+        // Otomatis terverifikasi agar mitra baru langsung dapat mengakses dashboard.
+        $user->forceFill(['email_verified_at' => now()])->save();
+
         Auth::login($user);
         $request->session()->regenerate();
 
-        $this->sendRegistrationEmails($user);
+        $this->sendWelcomeEmail($user);
 
         return redirect()
-            ->route('verification.notice')
-            ->with('success', 'Pendaftaran mitra berhasil. Silakan verifikasi email Anda.');
+            ->route($user->dashboardRoute())
+            ->with('success', 'Pendaftaran mitra berhasil. Lengkapi profil bisnis dan tambahkan layanan.');
     }
 
-    private function sendRegistrationEmails(User $user): void
+    private function sendWelcomeEmail(User $user): void
     {
-        // Welcome email dikirim melalui database queue.
+        // Welcome email dikirim melalui database queue (opsional, tidak menghalangi akses).
         try {
             Mail::to($user->email)->queue(
                 new PawCareWelcomeMail($user->name, $user->role)
             );
         } catch (\Throwable $exception) {
             Log::warning('PawCare welcome email gagal masuk antrean', [
-                'exception' => get_class($exception),
-            ]);
-        }
-
-        // Mengirim notifikasi verifikasi email Laravel.
-        try {
-            $user->sendEmailVerificationNotification();
-        } catch (\Throwable $exception) {
-            Log::warning('PawCare verification email gagal dikirim', [
                 'exception' => get_class($exception),
             ]);
         }
