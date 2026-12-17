@@ -21,12 +21,35 @@
       <div class="b sm" style="margin-bottom:4px"><x-icon name="lock" size="15" class="gold-t" /> Role ditentukan oleh akun, bukan dipilih di formulir</div>
       <p class="sm mut" style="margin:0">Setelah login, Anda otomatis diarahkan ke area sesuai role (Pelanggan, Pemilik Bisnis, atau Admin).</p>
     </div>
-    @if (app()->environment('local'))
-      <div class="card mt" style="padding:14px 16px">
-        <div class="b sm" style="margin-bottom:6px"><x-icon name="flask" size="15" class="gold-t" /> Akun demo (lokal) — password: <span class="rolecode">password</span></div>
-        <p class="sm mut" style="margin:0"><span class="rolecode">admin@pawcare.test</span> · <span class="rolecode">owner@pawcare.test</span> · <span class="rolecode">customer@pawcare.test</span></p>
+    <div class="card mt" style="padding:14px 16px">
+      <div class="row sp" style="margin-bottom:10px;align-items:center">
+        <span class="b sm"><x-icon name="flask" size="15" class="gold-t" /> Pilih Akun Demo Praktikum</span>
+        <span class="sm mut" style="font-size:11px">Klik untuk isi otomatis</span>
       </div>
-    @endif
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px">
+        <button type="button" class="btn sm line" style="text-align:left;justify-content:flex-start;padding:8px 10px;height:auto;flex-direction:column;align-items:flex-start;gap:2px" data-demo-email="admin@pawcare.test" data-demo-password="password">
+          <b style="font-size:12px">Admin Platform</b>
+          <span class="mut" style="font-size:11px;font-weight:400">admin@pawcare.test</span>
+        </button>
+        <button type="button" class="btn sm line" style="text-align:left;justify-content:flex-start;padding:8px 10px;height:auto;flex-direction:column;align-items:flex-start;gap:2px" data-demo-email="owner@pawcare.test" data-demo-password="password">
+          <b style="font-size:12px">Business Owner 1</b>
+          <span class="mut" style="font-size:11px;font-weight:400">owner@pawcare.test</span>
+        </button>
+        <button type="button" class="btn sm line" style="text-align:left;justify-content:flex-start;padding:8px 10px;height:auto;flex-direction:column;align-items:flex-start;gap:2px" data-demo-email="owner2@pawcare.test" data-demo-password="password">
+          <b style="font-size:12px">Business Owner 2</b>
+          <span class="mut" style="font-size:11px;font-weight:400">owner2@pawcare.test</span>
+        </button>
+        <button type="button" class="btn sm line" style="text-align:left;justify-content:flex-start;padding:8px 10px;height:auto;flex-direction:column;align-items:flex-start;gap:2px" data-demo-email="customer@pawcare.test" data-demo-password="password">
+          <b style="font-size:12px">Customer 1</b>
+          <span class="mut" style="font-size:11px;font-weight:400">customer@pawcare.test</span>
+        </button>
+        <button type="button" class="btn sm line" style="text-align:left;justify-content:flex-start;padding:8px 10px;height:auto;flex-direction:column;align-items:flex-start;gap:2px" data-demo-email="budi@pawcare.test" data-demo-password="password">
+          <b style="font-size:12px">Customer 2</b>
+          <span class="mut" style="font-size:11px;font-weight:400">budi@pawcare.test</span>
+        </button>
+      </div>
+      <p class="sm mut" style="margin:8px 0 0;font-size:11px">Password semua akun demo: <span class="rolecode">password</span></p>
+    </div>
     <hr>
     <p class="sm mut" style="margin:0">Belum punya akun? <a href="{{ route('register.customer') }}" class="gold-t">Daftar sebagai pelanggan</a> atau <a href="{{ route('register.owner') }}" class="gold-t">mitra bisnis</a></p>
   </div>

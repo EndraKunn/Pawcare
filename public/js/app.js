@@ -71,6 +71,24 @@
     if (closedIc) closedIc.style.display = show ? '' : 'none';
   });
 
+  // Isi otomatis email dan password saat tombol akun demo diklik.
+  document.addEventListener('click', function (e) {
+    var demoBtn = e.target.closest ? e.target.closest('[data-demo-email]') : null;
+    if (!demoBtn) return;
+    e.preventDefault();
+
+    var emailInput = document.querySelector('input[name="email"]');
+    var passInput = document.querySelector('input[name="password"]');
+    if (emailInput) {
+      emailInput.value = demoBtn.getAttribute('data-demo-email') || '';
+      emailInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (passInput) {
+      passInput.value = demoBtn.getAttribute('data-demo-password') || '';
+      passInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+
   // Isi dropdown jam 24 jam dari tombol slot cepat.
   window.setPawcareTime = function (name, val) {
     var el = document.querySelector('[name="' + name + '"]');
